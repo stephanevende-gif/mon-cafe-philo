@@ -7,6 +7,7 @@ import { getNote, isEmptyNote } from "@/lib/listening-notes";
 import { saveProblemAttempt, saveReflection } from "@/app/actions/notebook";
 import { Steps } from "./Steps";
 import { Question } from "./Question";
+import { AuthorPortrait } from "./AuthorPortrait";
 import { Support } from "./Support";
 import { AccessLine } from "./AccessLine";
 import { AccessEnded } from "./AccessEnded";
@@ -191,8 +192,10 @@ export async function JeSuis({ ctx, message, showProblem = false }: { ctx: Journ
               <a className="btn primary" href={`${ctx.base}/approfondir`}>Approfondir la question →</a>
             </section>
           )}
+          {ctx.sheet.openingText && <AuthorPortrait text={ctx.sheet.openingText} place="flux" note="Revenez au texte du début : vous éclaire-t-il autrement ?" />}
         </div>
         <aside className="side">
+          {ctx.sheet.openingText && <AuthorPortrait text={ctx.sheet.openingText} place="cote" note="Revenez au texte du début : vous éclaire-t-il autrement ?" />}
           <div className="stack" style={{ gap: 10 }}>
             <span className="step-label" style={{ color: "var(--nuit)" }}>La discussion du jour</span>
             <p className="charte">« Toutes les idées peuvent être discutées. Toutes les personnes doivent être respectées. »</p>

@@ -57,6 +57,9 @@ export interface OpeningText {
   // Édition ou traduction suivie, et adresse où le texte peut être vérifié.
   edition?: string;
   url?: string;
+  // Portrait de l'auteur au crayon (adresse de l'image), d'après un portrait ancien du domaine public, et sa source.
+  portrait?: string;
+  portraitSource?: string;
 }
 
 export const roleEnum = pgEnum("role", ["membre", "editeur", "admin"]);

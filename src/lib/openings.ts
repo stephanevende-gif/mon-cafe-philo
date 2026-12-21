@@ -1,4 +1,4 @@
-import { and, eq, inArray, isNull, or } from "drizzle-orm";
+import { and, eq, inArray, isNull, or, sql } from "drizzle-orm";
 import type { Db } from "@/db";
 import { sheets, type OpeningText } from "@/db/schema";
 
@@ -16,6 +16,8 @@ export const OPENINGS: Record<string, { openingText: OpeningText }> = {
       work: "Réponse à cette question : Qu'est-ce que les lumières ? (1784)",
       edition: "Traduction de Jules Barni, Paris, A. Durand, 1853, p. 281",
       url: "https://archive.org/details/lmentsmtaphysiq00kantgoog",
+      portrait: "/portraits/kant.jpg",
+      portraitSource: "D'après le portrait de Kant par Johann Gottlieb Becker (1768)",
     },
   },
   // « L'histoire humaine est-elle un chaos livré au hasard des passions ou le lieu d'une raison qui s'accomplit ? »
@@ -28,6 +30,8 @@ export const OPENINGS: Record<string, { openingText: OpeningText }> = {
       work: "Pensées, fragments 162 et 176",
       edition: "Édition de Léon Brunschvicg, Paris, Hachette, 1904",
       url: "https://archive.org/details/pensesnouvdc02pasc",
+      portrait: "/portraits/pascal.jpg",
+      portraitSource: "D'après la gravure d'Augustin de Saint-Aubin (1802), Metropolitan Museum of Art",
     },
   },
 };
@@ -36,7 +40,7 @@ export const OPENINGS: Record<string, { openingText: OpeningText }> = {
 const RETIRED = ["Qu'est-ce que penser par soi-même ?", "Qu'est-ce qui fait l'histoire des hommes ?"];
 
 // Complète les fiches préparées qui n'ont pas encore de texte d'ouverture, ainsi que leurs rediffusions.
-// Un texte déjà saisi par l'éditeur n'est jamais remplacé.
+// Un texte déjà saisi ou modifié par l'éditeur n'est jamais remplacé ; un texte préparé reste à jour (portrait compris).
 export async function applyOpenings(db: Db): Promise<number> {
   await db.update(sheets).set({ openQuestion: null }).where(inArray(sheets.openQuestion, RETIRED));
   let n = 0;
@@ -44,7 +48,12 @@ export async function applyOpenings(db: Db): Promise<number> {
     const rows = await db
       .update(sheets)
       .set({ openingText: o.openingText })
-      .where(and(or(eq(sheets.id, id), eq(sheets.replayOf, id)), isNull(sheets.openingText)))
+      .where(
+        and(
+          or(eq(sheets.id, id), eq(sheets.replayOf, id)),
+          or(isNull(sheets.openingText), and(sql`${sheets.openingText}->>'text' = ${o.openingText.text}`, sql`${sheets.openingText} <> ${JSON.stringify(o.openingText)}::jsonb`)),
+        ),
+      )
       .returning({ id: sheets.id });
     n += rows.length;
   }
