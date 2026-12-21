@@ -97,8 +97,6 @@ export default async function Page({ params, searchParams }: Props) {
           <label>Œuvre et passage<input type="text" name="ouverture_oeuvre" maxLength={300} defaultValue={sheet?.openingText?.work ?? ""} placeholder="Pensées, fragment 162" /></label>
           <label>Édition ou traduction suivie (facultatif)<input type="text" name="ouverture_edition" maxLength={300} defaultValue={sheet?.openingText?.edition ?? ""} placeholder="Édition de Léon Brunschvicg, Hachette, 1904" /></label>
           <label>Adresse où vérifier le texte (facultatif)<input type="url" name="ouverture_url" maxLength={500} defaultValue={sheet?.openingText?.url ?? ""} placeholder="https://archive.org/details/…" /></label>
-          <label>Portrait de l&apos;auteur au crayon (facultatif)<input type="text" name="ouverture_portrait" maxLength={500} defaultValue={sheet?.openingText?.portrait ?? ""} placeholder="/portraits/kant.jpg" /><span className="hint">Affiché un écran sur deux : d&apos;après un portrait ancien du domaine public, jamais un visage inventé.</span></label>
-          <label>Source du portrait (facultatif)<input type="text" name="ouverture_portrait_source" maxLength={300} defaultValue={sheet?.openingText?.portraitSource ?? ""} placeholder="D'après le portrait de … (date)" /></label>
           {sheet?.openingText?.url && <a className="small" href={sheet.openingText.url} target="_blank" rel="noopener noreferrer">Ouvrir l&apos;édition →</a>}
         </fieldset>
         <label>Question (sous forme d&apos;alternative : « … ou … ? », proposée dans un second temps)<input type="text" name="question" id="question" required defaultValue={sheet?.question ?? ""} /></label>

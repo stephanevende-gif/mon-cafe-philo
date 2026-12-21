@@ -81,17 +81,10 @@ function openingFrom(fd: FormData, back: string): OpeningText | null {
   const work = str(fd, "ouverture_oeuvre", 300);
   const edition = str(fd, "ouverture_edition", 300);
   const url = str(fd, "ouverture_url", 500);
-  const portrait = str(fd, "ouverture_portrait", 500);
-  const portraitSource = str(fd, "ouverture_portrait_source", 300);
   if (!text) return null;
   if (!author || !work) fail(back, "Le texte d'ouverture doit être accompagné de son auteur et de son œuvre.");
   if (url && !/^https:\/\/\S+$/.test(url)) fail(back, "L'adresse du texte d'ouverture doit commencer par https://.");
-  if (portrait && !/^(https:\/\/\S+|\/portraits\/[\w.-]+)$/.test(portrait)) fail(back, "Le portrait doit être une adresse https:// ou un fichier /portraits/….");
-  return {
-    text, author, work,
-    ...(edition ? { edition } : {}), ...(url ? { url } : {}),
-    ...(portrait ? { portrait } : {}), ...(portraitSource ? { portraitSource } : {}),
-  };
+  return { text, author, work, ...(edition ? { edition } : {}), ...(url ? { url } : {}) };
 }
 
 export async function saveSheet(fd: FormData) {

@@ -10,7 +10,6 @@ import { saveOpenAnswer, saveReflection } from "@/app/actions/notebook";
 import { Steps } from "./Steps";
 import { Question } from "./Question";
 import { OpeningFigure } from "./OpeningFigure";
-import { AuthorPortrait } from "./AuthorPortrait";
 import { Pledge } from "./Pledge";
 import { AccessLine } from "./AccessLine";
 import { Notice } from "./Notice";
@@ -58,7 +57,6 @@ export async function JePense({ ctx, message, temps }: { ctx: JourneyContext; me
               {ctx.fallback && <p className="small muted">Question tirée des archives des Éditions M-Éditer.</p>}
               {open.openingText && (
                 <>
-                  <AuthorPortrait text={open.openingText} place="flux" note="vous accompagne aujourd'hui" />
                   <OpeningFigure text={open.openingText} />
                   <p className="row small telecharger">
                     <Link href={`/texte/${open.id}?retour=${encodeURIComponent(here)}`}>Lire en pleine page, imprimer ou enregistrer en PDF</Link>
@@ -161,7 +159,6 @@ export async function JePense({ ctx, message, temps }: { ctx: JourneyContext; me
           )}
         </div>
         <aside className="aside">
-          {open?.openingText && firstTime && <AuthorPortrait text={open.openingText} place="cote" note="vous accompagne aujourd'hui" />}
           <Pledge />
           <p className="motto">Cinq minutes par jour pour exercer sa pensée. Toute une vie pour apprendre à philosopher.</p>
           {access && <AccessLine access={access} />}
