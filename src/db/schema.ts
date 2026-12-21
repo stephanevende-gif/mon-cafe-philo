@@ -47,6 +47,18 @@ export interface PressArticle {
   description: string;
 }
 
+// Court texte de philosophie présenté avec la question ouverte, à l'ouverture de « Je pense ».
+// Le texte est recopié tel qu'il est publié, dans une édition ou une traduction du domaine public : jamais réécrit.
+export interface OpeningText {
+  text: string;
+  author: string;
+  // Œuvre, avec la partie ou le fragment : « Pensées, fragments 162 et 176 ».
+  work: string;
+  // Édition ou traduction suivie, et adresse où le texte peut être vérifié.
+  edition?: string;
+  url?: string;
+}
+
 export const roleEnum = pgEnum("role", ["membre", "editeur", "admin"]);
 export const tokenPurposeEnum = pgEnum("token_purpose", ["verification", "reinitialisation"]);
 export const accessKindEnum = pgEnum("access_kind", ["essai", "paiement", "attribution"]);
@@ -177,6 +189,10 @@ export const sheets = pgTable(
     title: text("title"),
     theme: text("theme").notNull(),
     question: text("question").notNull(),
+    // Premier temps de « Je pense » : une question ouverte (« Qu'est-ce que… ? ») et un court texte de philosophie.
+    // La question alternative (champ question) vient dans un second temps. Vides : la page s'ouvre sur l'alternative.
+    openQuestion: text("open_question"),
+    openingText: jsonb("opening_text").$type<OpeningText>(),
     synthesis: text("synthesis"),
     // Page « Je suis » : le problème que pose l'alternative de la question, puis la question de solution
     // soumise au lecteur pour sa version 3 (« Quelle attitude adopter (individuelle et collective) pour qu'à la fois… ? »).
@@ -230,6 +246,8 @@ export interface ListeningNote {
   arguments: string;
   exemples: string;
   probleme?: string;
+  // Réponse libre à la question ouverte du premier temps de « Je pense ».
+  ouverte?: string;
 }
 
 export const listeningNotes = pgTable(

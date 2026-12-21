@@ -44,6 +44,12 @@ export async function FicheDeTravail({ ctx }: { ctx: JourneyContext }) {
 
       <section>
         <h2>Mon cheminement</h2>
+        {ctx.sheet.openQuestion && note?.ouverte?.trim() && (
+          <article className="version">
+            <div className="meta"><span>Premier temps · {ctx.sheet.openQuestion}</span></div>
+            <p style={{ whiteSpace: "pre-line" }}>{note.ouverte}</p>
+          </article>
+        )}
         {entries.map((e) => (
           <article className="version" key={e.id}>
             <div className="meta">

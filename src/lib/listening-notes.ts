@@ -4,7 +4,7 @@ import { listeningNotes, type ListeningNote } from "@/db/schema";
 
 export const MAX_NOTE_LENGTH = 4000;
 export const EMPTY_NOTE: ListeningNote = { these: "", arguments: "", exemples: "", probleme: "" };
-const KEYS = ["these", "arguments", "exemples", "probleme"] as const;
+const KEYS = ["these", "arguments", "exemples", "probleme", "ouverte"] as const;
 
 // Garde seulement les rubriques connues reçues, en texte, à la longueur permise.
 export function cleanNote(input: Partial<Record<keyof ListeningNote, unknown>>): Partial<ListeningNote> {

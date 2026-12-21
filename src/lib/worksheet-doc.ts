@@ -20,6 +20,9 @@ export function worksheetDoc(d: {
   parts.push(`<p class="eyebrow">Mon café philo · fiche de travail</p><h1>${esc(sheet.question)}</h1>`);
   parts.push(`<p class="meta">${esc(d.readerName)} · question du ${esc(formatDayLong(d.day).toLowerCase())}${d.speakerName ? ` · avec ${esc(d.speakerName)}` : ""} · ${esc(sheet.theme)}</p>`);
   parts.push(`<h2>Mon cheminement</h2>`);
+  if (sheet.openQuestion && note?.ouverte?.trim()) {
+    parts.push(`<h3>Premier temps · ${esc(sheet.openQuestion)}</h3><p>${para(note.ouverte)}</p>`);
+  }
   for (const e of d.entries) {
     parts.push(`<h3>Version ${e.version} · ${STAGE_LABEL[e.stage]} <span class="meta">(${esc(formatDate(e.createdAt))}, ${esc(formatTime(e.createdAt))})</span></h3><p>${para(e.body)}</p>`);
   }

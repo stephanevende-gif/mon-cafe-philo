@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
-import { books, sessions, sheets, speakers, users, videos } from "@/db/schema";
+import { books, sessions, sheets, speakers, users, videos, type OpeningText } from "@/db/schema";
 import { grantAccess } from "@/lib/access";
 import { requireAdmin, requireEditor } from "@/lib/auth";
 import { isDay } from "@/lib/dates";
@@ -74,6 +74,19 @@ function articlesFrom(fd: FormData) {
   return clean.length ? clean : null;
 }
 
+// Court texte d'ouverture : recopié d'une édition précise, il n'est enregistré qu'avec son auteur et son œuvre.
+function openingFrom(fd: FormData, back: string): OpeningText | null {
+  const text = str(fd, "ouverture_texte", 3000);
+  const author = str(fd, "ouverture_auteur", 120);
+  const work = str(fd, "ouverture_oeuvre", 300);
+  const edition = str(fd, "ouverture_edition", 300);
+  const url = str(fd, "ouverture_url", 500);
+  if (!text) return null;
+  if (!author || !work) fail(back, "Le texte d'ouverture doit être accompagné de son auteur et de son œuvre.");
+  if (url && !/^https:\/\/\S+$/.test(url)) fail(back, "L'adresse du texte d'ouverture doit commencer par https://.");
+  return { text, author, work, ...(edition ? { edition } : {}), ...(url ? { url } : {}) };
+}
+
 export async function saveSheet(fd: FormData) {
   const editor = await requireEditor();
   const id = uuid(fd, "id");
@@ -114,6 +127,8 @@ export async function saveSheet(fd: FormData) {
     title,
     theme,
     question,
+    openQuestion: str(fd, "question_ouverte", 300),
+    openingText: openingFrom(fd, back),
     synthesis,
     problem: str(fd, "probleme", 700),
     solutionQuestion: str(fd, "solution", 700),

@@ -4,7 +4,8 @@ import { currentAccess, currentUser } from "@/lib/auth";
 import { formatDayLong, formatTime } from "@/lib/dates";
 import type { JourneyContext } from "@/lib/journey";
 import { listEntries } from "@/lib/notebook";
-import { saveReflection } from "@/app/actions/notebook";
+import { getNote } from "@/lib/listening-notes";
+import { saveOpenAnswer, saveReflection } from "@/app/actions/notebook";
 import { Steps } from "./Steps";
 import { Question } from "./Question";
 import { Pledge } from "./Pledge";
@@ -12,13 +13,21 @@ import { AccessLine } from "./AccessLine";
 import { Notice } from "./Notice";
 import { SiteFoot } from "./SiteFoot";
 
-export async function JePense({ ctx, message }: { ctx: JourneyContext; message?: string }) {
+// « Je pense » en deux temps. D'abord une question ouverte et un court texte de philosophie : le lecteur peut noter sa
+// réponse, ou passer à la suite sans écrire. Ensuite, la question du jour sous forme d'alternative, pour sa première
+// réflexion (version 1 du carnet). Une fiche sans question ouverte s'ouvre directement sur l'alternative.
+export async function JePense({ ctx, message, temps }: { ctx: JourneyContext; message?: string; temps?: string }) {
   const { sheet } = ctx;
   const user = await currentUser();
   const access = await currentAccess();
-  const entries = user && sheet ? await listEntries(db, user.id, sheet.id) : [];
+  const [entries, note] = user && sheet ? await Promise.all([listEntries(db, user.id, sheet.id), getNote(db, user.id, sheet.id)]) : [[], null];
   const first = entries[0];
   const here = ctx.base || "/je-pense";
+  const open = sheet?.openQuestion?.trim() ? sheet : null;
+  const openAnswer = note?.ouverte?.trim() || "";
+  // Le lecteur qui a déjà écrit sa première réflexion retrouve directement le second temps.
+  const firstTime = !!open && (temps === "1" || (temps !== "2" && !first));
+  const second = `${here}?temps=2`;
 
   return (
     <main className="page">
@@ -36,13 +45,61 @@ export async function JePense({ ctx, message }: { ctx: JourneyContext; message?:
             )}
           </div>
           <Notice code={message} />
-          {!sheet ? (
+          {open && firstTime ? (
+            <>
+              <h1 className="question">
+                <span className="visually-hidden">Question ouverte : </span>
+                <Question text={open.openQuestion!} />
+              </h1>
+              {ctx.fallback && <p className="small muted">Question tirée des archives des Éditions M-Éditer.</p>}
+              {open.openingText && (
+                <figure className="ouverture">
+                  <blockquote>
+                    {open.openingText.text.split(/\n+/).map((para, i) => <p key={i}>{para.replace(/ ([;:!?»])/g, "\u00a0$1")}</p>)}
+                  </blockquote>
+                  <figcaption>
+                    <span><b>{open.openingText.author}</b>, <cite>{open.openingText.work}</cite></span>
+                    {open.openingText.edition && <span className="edition">{open.openingText.edition}</span>}
+                  </figcaption>
+                </figure>
+              )}
+              <p className="invite">Et vous, qu&apos;en pensez-vous&nbsp;?</p>
+              {user && access?.active ? (
+                <form action={saveOpenAnswer} className="stack">
+                  <input type="hidden" name="fiche" value={open.id} />
+                  <input type="hidden" name="retour" value={here} />
+                  <label>
+                    <span className="visually-hidden">Ma réponse à la question ouverte</span>
+                    <textarea name="texte" id="texte" maxLength={4000} defaultValue={openAnswer} placeholder="Notez librement ce que la question et le texte vous inspirent…" />
+                    <span className="hint">Facultatif · visible de vous seul</span>
+                  </label>
+                  <div className="row">
+                    <button className="btn primary" type="submit">{openAnswer ? "Mettre à jour et continuer →" : "Noter ma réponse et continuer →"}</button>
+                    <Link className="btn" href={second}>Passer à la suite sans écrire</Link>
+                  </div>
+                </form>
+              ) : (
+                <div className="stack">
+                  <p>Prenez le temps d&apos;y réfléchir, puis découvrez la question du jour.</p>
+                  <div className="row"><Link className="btn primary" href={second}>Continuer →</Link></div>
+                </div>
+              )}
+              <p className="small muted">Ensuite : la question du jour, sous forme d&apos;alternative.</p>
+            </>
+          ) : !sheet ? (
             <div className="stack">
               <h1 className="question">La question du jour est en préparation.</h1>
               <p className="muted">Revenez un peu plus tard, ou parcourez les archives.</p>
             </div>
           ) : (
             <>
+              {open && (
+                <div className="premier-temps">
+                  <span className="meta">Premier temps · {open.openQuestion}</span>
+                  {openAnswer && <p>{openAnswer}</p>}
+                  <Link className="small" href={`${here}?temps=1`}>{openAnswer ? "Revoir le texte et ma réponse" : "Revoir le texte"}</Link>
+                </div>
+              )}
               <h1 className="question">
                 {sheet.title && <span className="visually-hidden">Question : </span>}
                 <Question text={sheet.question} />
@@ -72,7 +129,7 @@ export async function JePense({ ctx, message }: { ctx: JourneyContext; message?:
                 <form action={saveReflection} className="stack">
                   <input type="hidden" name="fiche" value={sheet.id} />
                   <input type="hidden" name="etape" value="je_pense" />
-                  <input type="hidden" name="retour" value={here} />
+                  <input type="hidden" name="retour" value={open ? second : here} />
                   <label>
                     <span className="visually-hidden">Ma première réflexion</span>
                     <textarea name="texte" id="texte" maxLength={8000} placeholder="Écrivez votre première réflexion, avant de lire quoi que ce soit d'autre…" />

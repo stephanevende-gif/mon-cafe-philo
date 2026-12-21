@@ -533,6 +533,8 @@ async function doPlan(db: Db, day: string): Promise<PlanResult> {
       title: pick.title,
       theme: pick.theme,
       question: pick.question,
+      openQuestion: pick.openQuestion,
+      openingText: pick.openingText,
       synthesis: pick.synthesis,
       problem: pick.problem,
       solutionQuestion: pick.solutionQuestion,

@@ -80,7 +80,25 @@ export default async function Page({ params, searchParams }: Props) {
             </label>
           ))}
         </fieldset>
-        <label>Question (sous forme d&apos;alternative : « … ou … ? »)<input type="text" name="question" id="question" required defaultValue={sheet?.question ?? ""} /></label>
+        <fieldset className="field-group" id="ouverture">
+          <legend>Premier temps de « Je pense » : question ouverte et texte</legend>
+          <span className="hint">
+            La page s&apos;ouvre sur cette question ouverte et ce court texte de philosophie ; la question alternative vient ensuite.
+            Sans question ouverte, la page s&apos;ouvre directement sur l&apos;alternative.
+          </span>
+          <label>Question ouverte<input type="text" name="question_ouverte" id="question_ouverte" maxLength={300} defaultValue={sheet?.openQuestion ?? ""} placeholder="Qu'est-ce que… ?" /></label>
+          <label>
+            Court texte de philosophie
+            <textarea name="ouverture_texte" id="ouverture_texte" maxLength={3000} defaultValue={sheet?.openingText?.text ?? ""} style={{ minHeight: 140 }} />
+            <span className="hint">Recopié mot pour mot d&apos;une édition précise, de préférence du domaine public ; les coupures sont marquées « […] ». Un retour à la ligne sépare deux paragraphes.</span>
+          </label>
+          <label>Auteur<input type="text" name="ouverture_auteur" maxLength={120} defaultValue={sheet?.openingText?.author ?? ""} placeholder="Blaise Pascal" /></label>
+          <label>Œuvre et passage<input type="text" name="ouverture_oeuvre" maxLength={300} defaultValue={sheet?.openingText?.work ?? ""} placeholder="Pensées, fragment 162" /></label>
+          <label>Édition ou traduction suivie (facultatif)<input type="text" name="ouverture_edition" maxLength={300} defaultValue={sheet?.openingText?.edition ?? ""} placeholder="Édition de Léon Brunschvicg, Hachette, 1904" /></label>
+          <label>Adresse où vérifier le texte (facultatif)<input type="url" name="ouverture_url" maxLength={500} defaultValue={sheet?.openingText?.url ?? ""} placeholder="https://archive.org/details/…" /></label>
+          {sheet?.openingText?.url && <a className="small" href={sheet.openingText.url} target="_blank" rel="noopener noreferrer">Ouvrir l&apos;édition →</a>}
+        </fieldset>
+        <label>Question (sous forme d&apos;alternative : « … ou … ? », proposée dans un second temps)<input type="text" name="question" id="question" required defaultValue={sheet?.question ?? ""} /></label>
         <label>
           Approche de la question par l&apos;auteur, en deux phrases
           <textarea name="synthese" id="synthese" defaultValue={sheet?.synthesis ?? ""} style={{ minHeight: 120 }} />

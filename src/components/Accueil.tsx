@@ -18,7 +18,7 @@ const STEPS = [
   {
     label: "Je pense",
     title: "Un sujet de réflexion",
-    text: "Vous découvrez la question du jour et notez votre première réflexion sur le sujet.",
+    text: "Une question ouverte et un court texte de philosophie vous mettent en route. Puis la question du jour reçoit votre première réflexion.",
   },
   {
     label: "Donc ?",
@@ -134,7 +134,7 @@ export async function Accueil({ ctx, user, tests = [] }: { ctx: JourneyContext; 
                     <li key={t.id}>
                       <Link href={href}>
                         <span className="n">Question {i + 1}</span>
-                        <span className="qt"><Question text={t.question} /></span>
+                        <span className="qt"><Question text={t.openQuestion?.trim() || t.question} /></span>
                         <span className="go">J&apos;y réfléchis →</span>
                       </Link>
                     </li>
