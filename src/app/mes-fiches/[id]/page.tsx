@@ -5,7 +5,7 @@ import { resolveSheetJourney } from "@/lib/journey";
 
 export const dynamic = "force-dynamic";
 
-type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ message?: string }> };
+type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ message?: string; temps?: string }> };
 
 export default async function Page({ params, searchParams }: Props) {
   const { id } = await params;
@@ -13,5 +13,6 @@ export default async function Page({ params, searchParams }: Props) {
   // Les archives font partie de l'accès abonné.
   if (!(await currentAccess())?.active) return <main className="page"><AccessEnded /></main>;
   const ctx = await resolveSheetJourney(id);
-  return <JePense ctx={ctx} message={(await searchParams).message} />;
+  const sp = await searchParams;
+  return <JePense ctx={ctx} message={sp.message} temps={sp.temps} />;
 }

@@ -191,6 +191,11 @@ export async function JeSuis({ ctx, message, showProblem = false }: { ctx: Journ
               <a className="btn primary" href={`${ctx.base}/approfondir`}>Approfondir la question →</a>
             </section>
           )}
+          {ctx.sheet.lectureVideoId && (
+            <figure className="illustration">
+              <img src={`/illustration/${ctx.sheet.id}`} alt="Illustration de la conférence de l'auteur du jour" loading="lazy" decoding="async" />
+            </figure>
+          )}
         </div>
         <aside className="side">
           <div className="stack" style={{ gap: 10 }}>

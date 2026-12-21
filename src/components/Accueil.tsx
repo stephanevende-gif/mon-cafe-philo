@@ -18,7 +18,7 @@ const STEPS = [
   {
     label: "Je pense",
     title: "Un sujet de réflexion",
-    text: "Vous découvrez la question du jour et notez votre première réflexion sur le sujet.",
+    text: "Une question ouverte, puis la question tout entière sous forme d'alternative : vous notez votre première réflexion.",
   },
   {
     label: "Donc ?",

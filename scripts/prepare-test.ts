@@ -9,6 +9,7 @@ import { passwordProblem } from "../src/lib/password";
 import { applyDrafts, type DraftBundle } from "../src/lib/draft-transfer";
 import { fillGenders } from "../src/lib/automation";
 import { importCatalogue } from "../src/lib/catalogue";
+import { applyOpenings } from "../src/lib/openings";
 import { directUrl } from "./direct-url";
 
 // Version de test en ligne, lancé à chaque déploiement après les migrations :
@@ -55,6 +56,7 @@ async function main() {
     const r = await applyDrafts(db, bundle);
     console.log(`Brouillons IA : ${r.sheets} fiches complétées, ${r.speakers} intervenants ajoutés, ${r.videos} vidéos reliées, ${r.articles} fiches avec leurs deux articles.`);
   }
+  console.log(`Question ouverte et texte d'ouverture : ${await applyOpenings(db)} fiche(s) complétée(s).`);
   // Catalogue complet des Éditions M-Éditer, pour le choix du livre de chaque fiche. Une boutique injoignable ne bloque pas le déploiement.
   try {
     const c = await importCatalogue(db);

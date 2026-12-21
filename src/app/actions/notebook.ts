@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { db } from "@/db";
 import { currentAccess, currentUser, requireUser } from "@/lib/auth";
 import { addEntry } from "@/lib/notebook";
-import { saveNote } from "@/lib/listening-notes";
+import { getNote, saveNote } from "@/lib/listening-notes";
 import { getSheetById } from "@/lib/sheets";
 import { hitLimit } from "@/lib/rate-limit";
 
@@ -15,23 +15,46 @@ function safeReturn(path: FormDataEntryValue | null): string {
   return p.startsWith("/") && !p.startsWith("//") ? p : "/";
 }
 
+// Ajoute un paramètre à une adresse de retour qui peut déjà en porter un (« /je-pense?temps=2 »).
+const withParam = (back: string, param: string) => `${back}${back.includes("?") ? "&" : "?"}${param}`;
+
 export async function saveReflection(formData: FormData) {
   const back = safeReturn(formData.get("retour"));
   const user = await requireUser(back);
   const access = await currentAccess();
-  if (!access?.active) redirect(`${back}?message=acces`);
+  if (!access?.active) redirect(withParam(back, "message=acces"));
   const sheetId = String(formData.get("fiche") ?? "");
   const etape = formData.get("etape");
   const stage = etape === "je_suis" ? "je_suis" : etape === "donc" ? "donc" : "je_pense";
   const body = String(formData.get("texte") ?? "");
   const sheet = /^[0-9a-f-]{36}$/.test(sheetId) ? await getSheetById(db, sheetId) : null;
   if (!sheet || sheet.status !== "validee") redirect(back);
-  if (!body.trim()) redirect(`${back}?message=vide`);
-  if (await hitLimit(db, `carnet:${user.id}`, 30, 60 * 60 * 1000)) redirect(`${back}?message=trop`);
+  if (!body.trim()) redirect(withParam(back, "message=vide"));
+  if (await hitLimit(db, `carnet:${user.id}`, 30, 60 * 60 * 1000)) redirect(withParam(back, "message=trop"));
   await addEntry(db, user.id, sheet.id, stage, body);
-  revalidatePath(back);
+  revalidatePath(back.split("?")[0]);
   // Après la première réflexion et après la version 2, la page s'ouvre sur l'invitation à poursuivre.
-  redirect(`${back}?message=enregistre${stage === "je_suis" ? "" : "#relance"}`);
+  redirect(withParam(back, `message=enregistre${stage === "je_suis" ? "" : "#relance"}`));
+}
+
+// Premier temps de « Je pense » : la réponse libre à la question ouverte, facultative. Sans texte, le lecteur passe
+// simplement au second temps, la question alternative.
+export async function saveOpenAnswer(formData: FormData) {
+  const back = safeReturn(formData.get("retour"));
+  const next = withParam(back, "temps=2");
+  const body = String(formData.get("texte") ?? "");
+  const user = await requireUser(back);
+  if (!(await currentAccess())?.active) redirect(withParam(back, "message=acces"));
+  const sheetId = String(formData.get("fiche") ?? "");
+  const sheet = /^[0-9a-f-]{36}$/.test(sheetId) ? await getSheetById(db, sheetId) : null;
+  if (!sheet || sheet.status !== "validee") redirect(back);
+  const before = await getNote(db, user.id, sheet.id);
+  // Rien d'écrit et rien à effacer : on passe à la suite sans rien enregistrer.
+  if (!body.trim() && !before?.ouverte?.trim()) redirect(next);
+  if (await hitLimit(db, `notes:${user.id}`, 600, 60 * 60 * 1000)) redirect(withParam(back, "message=trop"));
+  await saveNote(db, user.id, sheet.id, { ouverte: body.trim() });
+  revalidatePath(back);
+  redirect(body.trim() ? withParam(next, "message=ouverte") : next);
 }
 
 // Notes d'écoute, enregistrées au fil de la frappe depuis la page « Donc ? ».
