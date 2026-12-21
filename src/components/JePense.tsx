@@ -64,14 +64,14 @@ export async function JePense({ ctx, message, temps }: { ctx: JourneyContext; me
                   </p>
                 </>
               )}
-              <p className="invite">Et vous, qu&apos;en pensez-vous&nbsp;?</p>
+              <p className="invite">Sans analyse préalable, quelle serait votre réponse&nbsp;?</p>
               {user && access?.active ? (
                 <form action={saveOpenAnswer} className="stack">
                   <input type="hidden" name="fiche" value={open.id} />
                   <input type="hidden" name="retour" value={here} />
                   <label>
                     <span className="visually-hidden">Ma réponse à la question ouverte</span>
-                    <textarea name="texte" id="texte" maxLength={4000} defaultValue={openAnswer} placeholder="Notez librement votre réponse…" />
+                    <textarea name="texte" id="texte" maxLength={4000} defaultValue={openAnswer} placeholder="Votre réponse spontanée, telle qu'elle vous vient…" />
                     <span className="hint">Facultatif · visible de vous seul</span>
                   </label>
                   <div className="row">
