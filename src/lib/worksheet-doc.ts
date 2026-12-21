@@ -1,5 +1,6 @@
 import type { ListeningNote, NotebookEntry, Sheet } from "@/db/schema";
 import { formatDate, formatDayLong, formatTime } from "./dates";
+import { openQuestionOf } from "./open-question";
 
 // Fiche de travail au format Word : un document HTML que Word, LibreOffice et Pages ouvrent comme un .doc.
 const STAGE_LABEL = { je_pense: "Je pense", donc: "Donc ?", je_suis: "Je suis" } as const;
@@ -20,8 +21,8 @@ export function worksheetDoc(d: {
   parts.push(`<p class="eyebrow">Mon café philo · fiche de travail</p><h1>${esc(sheet.question)}</h1>`);
   parts.push(`<p class="meta">${esc(d.readerName)} · question du ${esc(formatDayLong(d.day).toLowerCase())}${d.speakerName ? ` · avec ${esc(d.speakerName)}` : ""} · ${esc(sheet.theme)}</p>`);
   parts.push(`<h2>Mon cheminement</h2>`);
-  if (sheet.openQuestion && note?.ouverte?.trim()) {
-    parts.push(`<h3>Premier temps · ${esc(sheet.openQuestion)}</h3><p>${para(note.ouverte)}</p>`);
+  if (note?.ouverte?.trim()) {
+    parts.push(`<h3>Premier temps · ${esc(openQuestionOf(sheet) ?? "question ouverte")}</h3><p>${para(note.ouverte)}</p>`);
   }
   for (const e of d.entries) {
     parts.push(`<h3>Version ${e.version} · ${STAGE_LABEL[e.stage]} <span class="meta">(${esc(formatDate(e.createdAt))}, ${esc(formatTime(e.createdAt))})</span></h3><p>${para(e.body)}</p>`);

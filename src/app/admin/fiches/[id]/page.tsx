@@ -10,6 +10,7 @@ import { formatDate } from "@/lib/dates";
 import { cleanTitle } from "@/lib/youtube";
 import { studentSpeaker } from "@/lib/student";
 import { NOTIONS, notionsOf } from "@/lib/notions";
+import { openFromAlternative } from "@/lib/open-question";
 
 // Les actions de cette page (IA, recherche d'articles) peuvent prendre plusieurs minutes.
 export const maxDuration = 300;
@@ -83,10 +84,10 @@ export default async function Page({ params, searchParams }: Props) {
         <fieldset className="field-group" id="ouverture">
           <legend>Premier temps de « Je pense » : question ouverte et texte</legend>
           <span className="hint">
-            La page s&apos;ouvre sur cette question ouverte et ce court texte de philosophie ; la question alternative vient ensuite.
-            Sans question ouverte, la page s&apos;ouvre directement sur l&apos;alternative.
+            La page s&apos;ouvre sur la question ouverte, avec ce court texte de philosophie ; la question alternative vient ensuite.
+            La question ouverte reprend d&apos;elle-même la première branche de l&apos;alternative : ne la saisissez que pour la formuler autrement.
           </span>
-          <label>Question ouverte<input type="text" name="question_ouverte" id="question_ouverte" maxLength={300} defaultValue={sheet?.openQuestion ?? ""} placeholder="Qu'est-ce que… ?" /></label>
+          <label>Question ouverte (facultatif)<input type="text" name="question_ouverte" id="question_ouverte" maxLength={300} defaultValue={sheet?.openQuestion ?? ""} placeholder={(sheet && openFromAlternative(sheet.question)) || "Première branche de l'alternative"} /></label>
           <label>
             Court texte de philosophie
             <textarea name="ouverture_texte" id="ouverture_texte" maxLength={3000} defaultValue={sheet?.openingText?.text ?? ""} style={{ minHeight: 140 }} />

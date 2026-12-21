@@ -6,6 +6,7 @@ import { listEntries } from "@/lib/notebook";
 import { getNote, isEmptyNote } from "@/lib/listening-notes";
 import { getSheetDetails } from "@/lib/sheets";
 import { Question } from "./Question";
+import { openQuestionOf } from "@/lib/open-question";
 import { AccessEnded } from "./AccessEnded";
 import { PrintButton } from "./PrintButton";
 
@@ -44,9 +45,9 @@ export async function FicheDeTravail({ ctx }: { ctx: JourneyContext }) {
 
       <section>
         <h2>Mon cheminement</h2>
-        {ctx.sheet.openQuestion && note?.ouverte?.trim() && (
+        {note?.ouverte?.trim() && (
           <article className="version">
-            <div className="meta"><span>Premier temps · {ctx.sheet.openQuestion}</span></div>
+            <div className="meta"><span>Premier temps · {openQuestionOf(ctx.sheet)}</span></div>
             <p style={{ whiteSpace: "pre-line" }}>{note.ouverte}</p>
           </article>
         )}

@@ -19,9 +19,11 @@ On ne philosophe pas vraiment tant que l'on ne pose pas un problème, qu'on ne l
 C'est pourquoi la page « Je suis » pose, avant la version 3, le problème à surmonter propre à chaque question et demande au lecteur sa solution (voir `src/components/JeSuis.tsx` et `src/lib/ai.ts`).
 
 ## « Je pense » en deux temps (21 décembre 2026)
-La page s'ouvre sur une question ouverte et un court texte de philosophie (champs `open_question` et `opening_text` de la fiche).
-Le lecteur peut noter sa réponse (gardée dans ses notes de travail, rubrique `ouverte`) ou passer sans écrire ; la question alternative vient ensuite.
-Les textes sont recopiés d'éditions du domaine public, jamais proposés par l'IA (voir `src/lib/openings.ts`). Une fiche sans question ouverte s'ouvre directement sur l'alternative.
+- Version de sortie : plus de questions de test (`TEST_SHEET_IDS` vide), une seule question du jour pour tous.
+- Premier temps : la question ouverte, construite à partir de l'alternative (sa première branche, voir `src/lib/open-question.ts`), avec un court texte de philosophie quand la fiche en a un (`opening_text`). Le lecteur peut noter sa réponse (notes de travail, rubrique `ouverte`) ou passer sans écrire.
+- Second temps : la question alternative et la première réflexion du carnet.
+- Le texte se lit en pleine page (`/texte/<fiche>`), s'imprime ou s'enregistre en PDF, et se télécharge en Word.
+- Les textes sont recopiés d'éditions du domaine public, jamais proposés par l'IA (`src/lib/openings.ts`).
 
 ## Où trouver les choses
 - Code : dépôt GitHub `stephanevende-gif/mon-cafe-philo`, branche `main`.
