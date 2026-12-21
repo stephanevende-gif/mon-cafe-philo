@@ -106,7 +106,7 @@ export async function JePense({ ctx, message, temps }: { ctx: JourneyContext; me
                 <Question text={sheet.question} />
               </h1>
               {ctx.fallback && <p className="small muted">Question tirée des archives des Éditions M-Éditer.</p>}
-              <p className="invite">Et vous, qu&apos;en pensez-vous&nbsp;?</p>
+              <p className="invite">{open ? <>Ainsi reformulée, la question vous fait-elle voir la difficulté d&apos;y répondre de manière éclairée&nbsp;?</> : <>Et vous, qu&apos;en pensez-vous&nbsp;?</>}</p>
 
               {first ? (
                 <div className="stack">
