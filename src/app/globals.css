@@ -392,8 +392,7 @@ th { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color:
 .premier-temps .meta { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--gris); font-weight: 700; }
 .premier-temps p { font-family: var(--serif); white-space: pre-wrap; }
 
-/* Écran « question ouverte » : l'image de la conférence, au crayon. */
-.dessin-video { margin: 0; display: flex; flex-direction: column; gap: 6px; max-width: 40em; }
-.dessin-video img { width: 100%; height: auto; display: block; mix-blend-mode: multiply; }
-.dessin-video figcaption { font-size: .8rem; color: var(--gris); }
-@media print { .dessin-video { display: none !important; } }
+/* Illustration de la fiche (image de la conférence recadrée) : écran « question ouverte » et fin du parcours. */
+.illustration { margin: 0; max-width: 40em; }
+.illustration img { width: 100%; height: auto; display: block; border-radius: 2px; }
+@media print { .illustration { display: none !important; } }

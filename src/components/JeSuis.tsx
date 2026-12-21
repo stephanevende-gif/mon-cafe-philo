@@ -191,9 +191,9 @@ export async function JeSuis({ ctx, message, showProblem = false }: { ctx: Journ
               <a className="btn primary" href={`${ctx.base}/approfondir`}>Approfondir la question →</a>
             </section>
           )}
-          {(ctx.sheet.lectureVideoId || ctx.sheet.shortVideoId) && (
-            <figure className="dessin-video">
-              <img src={`/dessin/${ctx.sheet.id}`} alt="Dessin d'après l'image de la conférence de l'auteur du jour" loading="lazy" decoding="async" />
+          {ctx.sheet.lectureVideoId && (
+            <figure className="illustration">
+              <img src={`/illustration/${ctx.sheet.id}`} alt="Illustration de la conférence de l'auteur du jour" loading="lazy" decoding="async" />
             </figure>
           )}
         </div>
