@@ -55,11 +55,6 @@ export async function JePense({ ctx, message, temps }: { ctx: JourneyContext; me
                 <Question text={openQuestion!} />
               </h1>
               {ctx.fallback && <p className="small muted">Question tirée des archives des Éditions M-Éditer.</p>}
-              {open.lectureVideoId && (
-                <figure className="illustration">
-                  <img src={`/illustration/${open.id}`} alt="Illustration de la conférence de l'auteur du jour" loading="eager" decoding="async" />
-                </figure>
-              )}
               {open.openingText && (
                 <>
                   <OpeningFigure text={open.openingText} />
