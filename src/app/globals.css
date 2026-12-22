@@ -400,3 +400,4 @@ th { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color:
 .auteurs { line-height: 1.9; }
 @media print { .texte-seul mark { background: none; font-weight: 600; } }
 .aside .outils { grid-column: 1 / -1; }
+.pager { align-items: center; gap: 16px; }

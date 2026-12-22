@@ -80,19 +80,26 @@ export interface TextFilters {
 const tsQuery = (q: string) => sql`to_tsquery('simple', ${queryStems(q).map((s) => `${s}:*`).join(" & ") || "''"})`;
 const tsVector = sql`to_tsvector('simple', ${philoTexts.search})`;
 
-// Recherche par mot, et filtres par auteur ou notion. Sans mot ni filtre, rien n'est cherché.
-export async function searchPhiloTexts(db: Db, f: TextFilters, limit = 60): Promise<PhiloText[]> {
+// Recherche par mot, et filtres par auteur ou notion, les plus pertinents d'abord. Sans mot ni filtre, rien n'est cherché.
+// Rend une page de résultats et le nombre total de textes trouvés.
+export async function searchPhiloTexts(db: Db, f: TextFilters, limit = 10, offset = 0): Promise<{ rows: PhiloText[]; total: number }> {
   const conds: SQL[] = [];
-  if (f.q && queryStems(f.q).length) conds.push(sql`${tsVector} @@ ${tsQuery(f.q)}`);
+  const words = !!f.q && queryStems(f.q).length > 0;
+  if (words) conds.push(sql`${tsVector} @@ ${tsQuery(f.q!)}`);
   if (f.author) conds.push(eq(philoTexts.author, f.author));
   if (f.notion) conds.push(sql`${philoTexts.notions} ? ${f.notion}`);
-  if (!conds.length) return [];
-  return db
-    .select()
-    .from(philoTexts)
-    .where(and(...conds))
-    .orderBy(...(f.q && queryStems(f.q).length ? [desc(sql`ts_rank(${tsVector}, ${tsQuery(f.q)})`)] : []), asc(philoTexts.author), asc(philoTexts.id))
-    .limit(limit);
+  if (!conds.length) return { rows: [], total: 0 };
+  const [rows, [{ n }]] = await Promise.all([
+    db
+      .select()
+      .from(philoTexts)
+      .where(and(...conds))
+      .orderBy(...(words ? [desc(sql`ts_rank(${tsVector}, ${tsQuery(f.q!)})`)] : []), asc(philoTexts.author), asc(philoTexts.id))
+      .limit(limit)
+      .offset(offset),
+    db.select({ n: sql<number>`count(*)::int` }).from(philoTexts).where(and(...conds)),
+  ]);
+  return { rows, total: n };
 }
 
 export async function philoTextFacets(db: Db): Promise<{ total: number; authors: string[]; notions: string[] }> {

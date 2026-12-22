@@ -9,7 +9,9 @@ import { testSheets } from "@/lib/test-version";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Rechercher un texte" };
 
-type SP = { q?: string; auteur?: string; notion?: string; retour?: string };
+type SP = { q?: string; auteur?: string; notion?: string; page?: string; retour?: string };
+
+const PER_PAGE = 10;
 
 // Recherche par mot dans la base de textes de philosophie, avec filtres par auteur et par notion.
 export default async function Page({ searchParams }: { searchParams: Promise<SP> }) {
@@ -24,14 +26,33 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
     notion: sp.notion?.slice(0, 80) || undefined,
   };
   const back = sp.retour?.startsWith("/") && !sp.retour.startsWith("//") ? sp.retour : null;
-  const [rows, facets] = await Promise.all([searchPhiloTexts(db, filters), philoTextFacets(db)]);
+  const asked = Math.max(1, Math.min(1000, Math.floor(Number(sp.page)) || 1));
+  const [{ rows, total }, facets] = await Promise.all([
+    searchPhiloTexts(db, filters, PER_PAGE, (asked - 1) * PER_PAGE),
+    philoTextFacets(db),
+  ]);
+  const pages = Math.max(1, Math.ceil(total / PER_PAGE));
+  const page = Math.min(asked, pages);
+  const first = (page - 1) * PER_PAGE + 1;
   const searched = !!(filters.q || filters.author || filters.notion);
+  // Les liens gardent la recherche en cours (mot, auteur, notion, page) et l'écran d'où vient le lecteur.
   const keep = (extra: Record<string, string>) => {
-    const p = new URLSearchParams(extra);
+    const p = new URLSearchParams();
     if (filters.q) p.set("q", filters.q);
+    if (filters.author) p.set("auteur", filters.author);
+    if (filters.notion) p.set("notion", filters.notion);
+    for (const [k, v] of Object.entries(extra)) p.set(k, v);
+    if (p.get("page") === "1") p.delete("page");
     if (back) p.set("retour", back);
     return p.toString();
   };
+  const pager = total > PER_PAGE && (
+    <nav className="row pager" aria-label="Pages de résultats">
+      {page > 1 && <Link className="btn" href={`/textes?${keep({ page: String(page - 1) })}`}>← {PER_PAGE} précédents</Link>}
+      <span className="small muted">Page {page} sur {pages}</span>
+      {page < pages && <Link className="btn primary" href={`/textes?${keep({ page: String(page + 1) })}`}>{Math.min(PER_PAGE, total - page * PER_PAGE)} suivants →</Link>}
+    </nav>
+  );
 
   return (
     <main className="page">
@@ -40,8 +61,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
         <div className="stack">
           <h1 className="page-title">Rechercher un texte</h1>
           <p className="muted">
-            {facets.total} textes de philosophie, de {facets.authors.length} auteurs : les textes proposés au baccalauréat
-            de 1996 à 2012, dont l&apos;œuvre est connue avec certitude. Cherchez un mot, une idée, un auteur.
+            {facets.total} textes de philosophie, de {facets.authors.length} auteurs, de Platon à Sartre. Cherchez un mot, une idée, un auteur.
           </p>
         </div>
         <form className="filters" method="get" role="search">
@@ -65,20 +85,25 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
         </form>
         {searched && (
           <p className="small muted" aria-live="polite">
-            {rows.length === 0 ? "Aucun texte ne correspond." : `${rows.length}${rows.length === 60 ? " premiers" : ""} texte${rows.length > 1 ? "s" : ""}`}
+            {total === 0
+              ? "Aucun texte ne correspond."
+              : total <= PER_PAGE
+                ? `${total} texte${total > 1 ? "s" : ""}, du plus pertinent au moins pertinent`
+                : `${total} textes, du plus pertinent au moins pertinent · textes ${first} à ${first + rows.length - 1}`}
           </p>
         )}
         <div className="list textes">
           {rows.map((t) => {
             const e = excerpt(t.body, filters.q);
             return (
-              <Link className="item" key={t.id} href={`/textes/${t.id}?${keep({})}`}>
+              <Link className="item" key={t.id} href={`/textes/${t.id}?${keep({ page: String(page) })}`}>
                 <span className="small muted">{referenceOf(t)} · {t.notions.join(", ")}</span>
                 <span className="extrait">{e.before}{e.match && <mark>{e.match}</mark>}{e.after}</span>
               </Link>
             );
           })}
         </div>
+        {pager}
         {!searched && (
           <div className="stack">
             <span className="step-label">Parcourir par auteur</span>

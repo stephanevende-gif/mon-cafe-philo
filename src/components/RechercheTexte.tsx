@@ -8,7 +8,7 @@ export function RechercheTexte({ retour }: { retour?: string }) {
         <input id="mot-texte" type="search" name="q" placeholder="Ex. : liberté" maxLength={100} autoComplete="off" />
         <button className="btn small" type="submit">Chercher</button>
       </div>
-      <span className="hint">Textes de philosophie proposés au bac, de Platon à Sartre.</span>
+      <span className="hint">650 textes de philosophie, de Platon à Sartre.</span>
     </form>
   );
 }

@@ -10,8 +10,8 @@ import { testSheets } from "@/lib/test-version";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Texte de philosophie" };
 
-// Un texte de la base en pleine page, avec les mots cherchés surlignés et les sujets du bac où il a été proposé.
-export default async function Page({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ q?: string; retour?: string }> }) {
+// Un texte de la base en pleine page, avec les mots cherchés surlignés et ses notions.
+export default async function Page({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ q?: string; auteur?: string; notion?: string; page?: string; retour?: string }> }) {
   const [{ id }, sp] = await Promise.all([params, searchParams]);
   await requireUser(`/textes/${encodeURIComponent(id)}`);
   if ((await testSheets()).length) redirect("/#questions-test");
@@ -23,6 +23,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const stems = q ? queryStems(q) : [];
   const back = new URLSearchParams();
   if (q) back.set("q", q);
+  for (const k of ["auteur", "notion", "page"] as const) if (sp[k]) back.set(k, sp[k]!.slice(0, 80));
   if (sp.retour?.startsWith("/") && !sp.retour.startsWith("//")) back.set("retour", sp.retour);
   const paragraphs = text.body.split(/\n+/).filter((p) => p.trim());
 
@@ -49,11 +50,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       </figure>
       <div className="stack small">
         <p><b>Notions</b> : {text.notions.join(", ")}</p>
-        <p>
-          <b>Proposé au baccalauréat</b> :{" "}
-          {text.exams.map((e) => `${e.annee}, ${e.session.replace(/ - /g, ", ")}`).join(" ; ")}
-        </p>
-        <p className="muted">{text.referenceGiven ? "Référence donnée dans le sujet." : "Œuvre identifiée d'après le passage : le sujet ne donnait pas la référence."} Texte cité au titre du droit de citation, à des fins d&apos;enseignement.</p>
+        <p className="muted">Texte cité au titre du droit de citation, à des fins d&apos;enseignement.</p>
       </div>
     </main>
   );
