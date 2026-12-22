@@ -1,8 +1,8 @@
 "use client";
 
-export function PrintButton({ label = "Imprimer ma fiche de travail" }: { label?: string }) {
+export function PrintButton({ label = "Imprimer ma fiche de travail", className = "btn primary" }: { label?: string; className?: string }) {
   return (
-    <button type="button" className="btn primary" onClick={() => window.print()}>
+    <button type="button" className={className} onClick={() => window.print()}>
       {label}
     </button>
   );

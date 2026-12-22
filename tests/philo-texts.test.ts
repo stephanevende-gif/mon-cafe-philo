@@ -67,3 +67,26 @@ describe("base de textes de philosophie", () => {
     expect(await getPhiloText(ctx.db, t.id)).toMatchObject({ id: t.id, author: "Bergson" });
   });
 });
+
+describe("textes gardés dans le carnet", () => {
+  it("garde un texte une seule fois, le liste puis le retire", async () => {
+    const { keepText, dropText, isKept, listKeptTexts } = await import("@/lib/saved-texts");
+    const { users } = await import("@/db/schema");
+    await loadPhiloTexts(ctx.db);
+    const [u] = await ctx.db.insert(users).values({ email: "garde@example.org", passwordHash: "x", displayName: "Garde" }).returning();
+    const { rows: [t] } = await searchPhiloTexts(ctx.db, { author: "Kant" });
+    await keepText(ctx.db, u.id, t.id);
+    await keepText(ctx.db, u.id, t.id);
+    expect(await isKept(ctx.db, u.id, t.id)).toBe(true);
+    expect((await listKeptTexts(ctx.db, u.id)).map((k) => k.id)).toEqual([t.id]);
+    await dropText(ctx.db, u.id, t.id);
+    expect(await isKept(ctx.db, u.id, t.id)).toBe(false);
+  });
+
+  it("met un texte au format Word avec sa référence", async () => {
+    const { philoTextDoc } = await import("@/lib/opening-doc");
+    const doc = philoTextDoc({ body: "Premier <paragraphe>.\nSecond.", author: "Kant", work: "Logique", part: "Introduction", notions: ["la raison"] });
+    expect(doc).toContain("<p>Premier &lt;paragraphe&gt;.</p>");
+    expect(doc).toContain("<i>Logique, Introduction</i>");
+  });
+});

@@ -17,6 +17,7 @@ import { PendingButton } from "./PendingButton";
 import { shareReflectionAction } from "@/app/actions/discussion";
 import { countShared, getMember, sharedEntryIds } from "@/lib/discussion";
 import { CHARTE_DEVISE } from "@/lib/charte";
+import { CitationEnAttente } from "./Citer";
 
 const STAGE_LABEL = { je_pense: "Je pense", donc: "Donc ?", je_suis: "Je suis" } as const;
 
@@ -165,6 +166,7 @@ export async function JeSuis({ ctx, message, showProblem = false }: { ctx: Journ
               <span className="hint">Les versions précédentes restent intactes.</span>
             </label>
             <div className="row"><button className="btn primary" type="submit">Enregistrer une nouvelle version</button></div>
+            <CitationEnAttente />
           </form>
           {entries.length >= 1 && (
             <section className="partager stack" id="partager">

@@ -1,6 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 import { db } from "@/db";
-import { aiEnabled, chooseAuthorBooks, chooseFlatteringFrame, proposeArticles, proposeSheet } from "@/lib/ai";
+import { aiEnabled, chooseAuthorBooks, chooseFlatteringFrame, chooseOpeningText, proposeArticles, proposeSheet } from "@/lib/ai";
 import { runScheduledTasks } from "@/lib/automation";
 import { purgeRefusedPosts } from "@/lib/discussion";
 
@@ -31,6 +31,7 @@ export async function POST(req: Request) {
     chooseFrame: aiEnabled() ? (frames) => chooseFlatteringFrame(frames) : undefined,
     chooseBooks: aiEnabled() ? (question, titles) => chooseAuthorBooks(question, titles) : undefined,
     proposeArticles: aiEnabled() ? (input, domains) => proposeArticles(input, domains) : undefined,
+    chooseOpening: aiEnabled() ? (question, texts) => chooseOpeningText(question, texts) : undefined,
   });
   // Messages refusés de la discussion : effacés après trente jours (politique de confidentialité).
   const refusedPurged = await purgeRefusedPosts(db).catch((e) => {

@@ -40,8 +40,21 @@ C'est pourquoi la page « Je suis » pose, avant la version 3, le problème à s
 
 ## Discussion entre lecteurs (22 décembre 2026, PR 38)
 
-- Tables `discussion_members` (pseudonyme, acceptation de la charte, exclusion), `discussion_posts` (réflexions partagées et réponses, état `publie` / `en_attente` / `refuse` / `retire`), `discussion_reports` (migration 0014).
+- Tables `discussion_members` (pseudonyme, acceptation de la charte, exclusion), `discussion_posts` (réflexions partagées et réponses, état `publie` / `en_attente` / `refuse` / `retire`), `discussion_reports` (migration 0015).
 - Logique : `src/lib/discussion.ts` ; actions : `src/app/actions/discussion.ts` ; pages : `/discussion/[fiche]`, `/admin/discussion`, rubriques dans `/compte` et « Je suis ».
 - Charte : `src/lib/charte.ts`, source unique pour les conditions d'utilisation et pour la relecture par l'IA (`moderateMessage` dans `src/lib/ai.ts`).
 - Décision de Stéphane : l'IA modère, les cas très douteux vont à Stéphane. Sans IA disponible, tout attend l'équipe.
 - Bilan : `docs/bilans/bilan-discussion-entre-lecteurs.md`.
+## Textes d'introduction automatiques, textes liés, textes gardés (22 décembre 2026)
+
+- **Texte d'introduction automatique** (`src/lib/base-openings.ts`) : pour chaque fiche validée sans texte d'ouverture, les 8 textes de la base les plus proches (notions communes, puis mots de la question) sont proposés à l'IA (`chooseOpeningText`), qui en retient un ; sans IA, le premier candidat. Un texte déjà présent n'est jamais remplacé, et un texte déjà choisi pour une autre fiche n'est pas repris. Lancé à chaque déploiement pour les 8 jours à venir, et par la tâche quotidienne pour aujourd'hui et demain. Validation automatique, décidée par Stéphane.
+- **« Approfondir »** : trois textes de la base proches de la question (hors texte d'introduction), avec lien vers le texte entier.
+- **Textes gardés** : table `saved_texts` (migration 0014). Sur la page d'un texte : garder dans le carnet, citer la sélection dans « Je suis » (la citation est ajoutée à la zone de réflexion), télécharger en Word, imprimer. « Mes fiches » liste les textes gardés.
+- **Mode sombre** : la PR 31 a été reprise dans la PR 36, conflits résolus.
+
+## Stabilisation et sécurité (22 décembre 2026)
+
+- Version stable : le commit `b6b6758` de main (22 décembre 2026) est le point de retour en cas de problème. L'étiquette Git n'a pas pu être créée depuis l'environnement de travail ; elle peut l'être sur GitHub (Releases > Draft a new release, sur ce commit).
+- Dépendances : `npm audit fix` sans changement de version majeure. Restent signalées, à traiter dans une mise à jour dédiée (versions majeures) : drizzle-orm (injection par identifiants SQL : l'application n'utilise que des identifiants fixes), nodemailer (paramètres SMTP fournis par l'application, pas par les lecteurs), zod 3 → 4 (utilisé par les appels à l'IA), next 15 → 16.
+- En-tête HSTS ajouté aux en-têtes de sécurité.
+- Vérification des 264 références identifiées d'après le passage : `verification-264-references.csv` dans les fichiers du projet. Aucune attribution contredite.

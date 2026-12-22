@@ -58,6 +58,7 @@ export async function JePense({ ctx, message, temps }: { ctx: JourneyContext; me
               {ctx.fallback && <p className="small muted">Question tirée des archives des Éditions M-Éditer.</p>}
               {open.openingText && (
                 <>
+                  <p className="pour-commencer">Un texte pour commencer</p>
                   <OpeningFigure text={open.openingText} />
                   <p className="row small telecharger">
                     <Link href={`/texte/${open.id}?retour=${encodeURIComponent(here)}`}>Lire en pleine page, imprimer ou enregistrer en PDF</Link>

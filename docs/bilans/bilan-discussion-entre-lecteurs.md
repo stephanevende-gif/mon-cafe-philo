@@ -23,7 +23,7 @@ Réponse aux points 7 à 10 de Stéphane. Pull request : https://github.com/step
 **Vérifications** : 79 tests passent (6 nouveaux), vérification des types et construction de production réussies, écrans vérifiés sur ordinateur, téléphone et en mode sombre.
 
 ## Ce qui reste à faire
-1. **Fusionner la PR 38**, puis redéployer sur Vercel (la migration 0014 s'applique seule).
+1. **Fusionner la PR 38**, puis redéployer sur Vercel (la migration 0015 s'applique seule).
 2. **Essayer la relecture par l'IA en vrai** sur la version de test (elle n'a pu être que simulée ici, faute de clé) : publier un message correct, un message insultant, un message ambigu.
 3. **À compléter par les Éditions** dans les pages légales (passages entre crochets) : adresse e-mail du responsable des données, durée de conservation des comptes (proposition : 3 ans après le dernier accès), identité de l'éditeur et de l'hébergeur.
 4. **Vérifier l'accord de traitement des données (DPA) d'Anthropic** pour le compte de la clé utilisée (clauses contractuelles types), comme l'annonce la politique de confidentialité.

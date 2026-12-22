@@ -11,6 +11,9 @@ import { fillGenders } from "../src/lib/automation";
 import { importCatalogue } from "../src/lib/catalogue";
 import { applyOpenings } from "../src/lib/openings";
 import { loadPhiloTexts } from "../src/lib/philo-texts";
+import { fillBaseOpenings } from "../src/lib/base-openings";
+import { aiEnabled, chooseOpeningText } from "../src/lib/ai";
+import { addDays, parisDay } from "../src/lib/dates";
 import { directUrl } from "./direct-url";
 
 // Version de test en ligne, lancé à chaque déploiement après les migrations :
@@ -59,6 +62,15 @@ async function main() {
   }
   console.log(`Question ouverte et texte d'ouverture : ${await applyOpenings(db)} fiche(s) complétée(s).`);
   console.log(`Base de textes de philosophie : ${await loadPhiloTexts(db)} textes.`);
+  // Texte d'introduction des questions de la semaine qui n'en ont pas, choisi dans la base. Un échec ne bloque pas le déploiement.
+  try {
+    const today = parisDay();
+    const days = Array.from({ length: 8 }, (_, i) => addDays(today, i));
+    const filled = await fillBaseOpenings(db, { days, choose: aiEnabled() ? (q, t) => chooseOpeningText(q, t) : null });
+    console.log(`Textes d'introduction choisis dans la base : ${filled.length}.`);
+  } catch (e) {
+    console.warn(`Textes d'introduction : ${(e as Error).message}`);
+  }
   // Catalogue complet des Éditions M-Éditer, pour le choix du livre de chaque fiche. Une boutique injoignable ne bloque pas le déploiement.
   try {
     const c = await importCatalogue(db);

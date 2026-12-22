@@ -306,6 +306,37 @@ export async function chooseAuthorBooks(question: string, titles: string[], clie
   return response.parsed_output?.books.map((n) => n - 1) ?? null;
 }
 
+const OpeningChoice = z.object({
+  text: z.number().int().describe("Numéro du texte retenu (1 pour le premier)."),
+});
+
+// Texte d'introduction de la question ouverte : l'IA choisit seulement, parmi des textes de la base déjà retenus
+// pour leurs notions et leur vocabulaire, celui qui donne le mieux à réfléchir à la question.
+export async function chooseOpeningText(
+  question: string,
+  texts: { author: string; work: string; body: string }[],
+  client = defaultClient(),
+): Promise<number | null> {
+  const response = await client.beta.messages.parse({
+    model: "claude-opus-5-5",
+    max_tokens: 300,
+    betas: ["server-side-fallback-2026-07-01"],
+    fallbacks: "default",
+    output_config: { effort: "low", format: betaZodOutputFormat(OpeningChoice) },
+    system:
+      "Tu aides les Éditions M-Éditer à ouvrir une question philosophique par un court texte de philosophe, lu avant toute analyse. Choisis, parmi les textes proposés, celui qui donne le mieux à réfléchir à la question : il en touche le cœur, il est compréhensible par un lecteur non spécialiste, et il ne tranche pas la question à sa place.",
+    messages: [
+      {
+        role: "user",
+        content: `Question : ${question}\n\nTextes :\n${texts.map((t, i) => `${i + 1}. ${t.author}, ${t.work}\n${t.body}`).join("\n\n")}`,
+      },
+    ],
+  });
+  if (response.stop_reason === "refusal") return null;
+  const n = response.parsed_output?.text;
+  return n && n >= 1 && n <= texts.length ? n - 1 : null;
+}
+
 // ---------- articles de presse ----------
 
 const ArticleSchema = z.object({
