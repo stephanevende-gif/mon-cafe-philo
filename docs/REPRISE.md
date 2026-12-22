@@ -37,3 +37,10 @@ C'est pourquoi la page « Je suis » pose, avant la version 3, le problème à s
 - **Recherche** : `/textes` (mot, auteur, notion) et `/textes/[id]` (texte entier, mots surlignés, sujets du bac). Comparaison sans accents ; chaque mot cherché est un début de mot (« désirs » trouve désir, désirer). Réservé aux lecteurs dont l'accès est actif, comme les archives.
 - **Colonne de droite** : « Un mot à éclaircir ? » et « Rechercher un texte » sur « Je pense » (les deux temps) et « Je suis ». Sur « Donc ? », les deux outils sont à côté de la vidéo, sous les notes d'écoute.
 - **Droits** : décision de Stéphane, tous les textes sont affichés en entier au titre du droit de citation, y compris ceux d'auteurs morts il y a moins de 70 ans.
+
+## Textes d'introduction automatiques, textes liés, textes gardés (22 décembre 2026)
+
+- **Texte d'introduction automatique** (`src/lib/base-openings.ts`) : pour chaque fiche validée sans texte d'ouverture, les 8 textes de la base les plus proches (notions communes, puis mots de la question) sont proposés à l'IA (`chooseOpeningText`), qui en retient un ; sans IA, le premier candidat. Un texte déjà présent n'est jamais remplacé, et un texte déjà choisi pour une autre fiche n'est pas repris. Lancé à chaque déploiement pour les 8 jours à venir, et par la tâche quotidienne pour aujourd'hui et demain. Validation automatique, décidée par Stéphane.
+- **« Approfondir »** : trois textes de la base proches de la question (hors texte d'introduction), avec lien vers le texte entier.
+- **Textes gardés** : table `saved_texts` (migration 0014). Sur la page d'un texte : garder dans le carnet, citer la sélection dans « Je suis » (la citation est ajoutée à la zone de réflexion), télécharger en Word, imprimer. « Mes fiches » liste les textes gardés.
+- **Mode sombre** : la PR 31 a été reprise dans la PR 36, conflits résolus.

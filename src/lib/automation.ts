@@ -15,6 +15,7 @@ import { authorBio, authorLink, isPublisherPage, photoFromProfilePage, bioFromPr
 import { portraitFromUrl } from "./portrait";
 import { fillPosters, type ChooseFrame } from "./posters";
 import { authorBibliography, type ChooseBooks } from "./publisher-books";
+import { fillBaseOpenings, type ChooseOpening } from "./base-openings";
 
 export const DEFAULT_PLAYLIST = "PL2d4vA4vfs79RPBnT3PFdOjyXaWPdquGv";
 const SHORT_MAX = 180;
@@ -572,10 +573,10 @@ export async function fillGenders(db: Db): Promise<number> {
 // Tâche programmée complète : synchronisation (si la clé est configurée) puis programmation d'aujourd'hui et de demain.
 export async function runScheduledTasks(
   db: Db,
-  opts: Omit<SyncOptions, "apiKey"> & { apiKey?: string; chooseFrame?: ChooseFrame; chooseBooks?: ChooseBooks; proposeArticles?: ProposeArticles },
+  opts: Omit<SyncOptions, "apiKey"> & { apiKey?: string; chooseFrame?: ChooseFrame; chooseBooks?: ChooseBooks; proposeArticles?: ProposeArticles; chooseOpening?: ChooseOpening },
 ) {
   const now = opts.now ?? new Date();
-  const out: { sync?: SyncReport; syncError?: string; plans: PlanResult[]; postersError?: string; articles?: number; articlesError?: string } = { plans: [] };
+  const out: { sync?: SyncReport; syncError?: string; plans: PlanResult[]; postersError?: string; articles?: number; articlesError?: string; openings?: number; openingsError?: string } = { plans: [] };
   if (opts.apiKey) {
     try {
       out.sync = await syncPlaylist(db, { ...opts, apiKey: opts.apiKey, now });
@@ -588,6 +589,12 @@ export async function runScheduledTasks(
   await fillGenders(db);
   out.plans.push(await planDay(db, today));
   out.plans.push(await planDay(db, addDays(today, 1)));
+  try {
+    // Texte d'introduction de la question ouverte, pris dans la base de textes, pour aujourd'hui et demain.
+    out.openings = (await fillBaseOpenings(db, { days: [today, addDays(today, 1)], choose: opts.chooseOpening })).length;
+  } catch (e) {
+    out.openingsError = (e as Error).message;
+  }
   if (opts.proposeArticles) {
     // Les deux articles de presse, certifiés par lecture, pour la fiche d'aujourd'hui et celle de demain.
     try {

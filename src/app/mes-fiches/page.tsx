@@ -3,6 +3,8 @@ import { db } from "@/db";
 import { requireUser } from "@/lib/auth";
 import { formatDate } from "@/lib/dates";
 import { listWorkedSheets } from "@/lib/my-sheets";
+import { listKeptTexts } from "@/lib/saved-texts";
+import { excerpt, referenceOf } from "@/lib/philo-texts";
 import { Question } from "@/components/Question";
 import { SiteFoot } from "@/components/SiteFoot";
 
@@ -12,7 +14,7 @@ export const metadata = { title: "Mes fiches" };
 // Toutes les questions que le lecteur a travaillées, pour les reprendre, les imprimer ou les télécharger.
 export default async function Page() {
   const user = await requireUser("/mes-fiches");
-  const rows = await listWorkedSheets(db, user.id);
+  const [rows, kept] = await Promise.all([listWorkedSheets(db, user.id), listKeptTexts(db, user.id)]);
   return (
     <main className="page stack-lg mes-fiches">
       <div className="stack" style={{ gap: 8 }}>
@@ -42,6 +44,24 @@ export default async function Page() {
             </li>
           ))}
         </ol>
+      )}
+      {kept.length > 0 && (
+        <section className="stack" aria-labelledby="mes-textes">
+          <span className="step-label">Mes textes</span>
+          <h2 id="mes-textes" className="invite">Les textes que vous avez gardés</h2>
+          <ol className="liste-fiches">
+            {kept.map((t) => (
+              <li key={t.id}>
+                <span className="small muted">{referenceOf(t)}</span>
+                <Link className="q" href={`/textes/${t.id}?retour=/mes-fiches`}>{excerpt(t.body, undefined, 160).before}</Link>
+                <div className="row">
+                  <Link className="btn" href={`/textes/${t.id}?retour=/mes-fiches`}>Relire</Link>
+                  <a className="btn" href={`/textes/${t.id}/word`} download>Word (.doc)</a>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
       )}
       <SiteFoot />
     </main>

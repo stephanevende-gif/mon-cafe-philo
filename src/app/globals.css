@@ -441,3 +441,4 @@ th { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color:
 /* Mots surlignés de la recherche, en mode sombre. */
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) mark { background: #6b5521; } }
 :root[data-theme="dark"] mark { background: #6b5521; }
+.outils-texte { gap: 10px; flex-wrap: wrap; }
