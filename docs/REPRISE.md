@@ -2,6 +2,9 @@
 
 Ce fichier permet à toute personne (ou à une nouvelle session de Claude) de reprendre le projet après une coupure.
 
+## À faire par Stéphane
+- Voir `docs/A-FAIRE-STEPHANE.md` (liste et pas à pas, mis à jour le 22 décembre 2026).
+
 ## Où en est-on
 - Étapes 1 à 4 : validées par Stéphane (Éditions M-Éditer) le 26 octobre 2026.
 - Étape 5 (automatisation YouTube) : livrée le 26 octobre 2026, en attente de validation. Voir `docs/bilans/bilan-04-etape5.md`.

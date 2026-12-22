@@ -7,7 +7,7 @@ export default function Page() {
     <LegalPage title="Mentions légales">
       <section className="stack">
         <h2>Éditeur</h2>
-        <p>Mon café philo est édité par les Éditions M-Éditer, société à responsabilité limitée au capital de 2 500 euros, dont le siège est aux Creusettes, 44330 Vallet, immatriculée au registre du commerce et des sociétés de Nantes sous le numéro 451 383 517. Numéro de TVA intracommunautaire : FR08 451 383 517.</p>
+        <p>Mon café philo est édité par les Éditions M-Éditer, société à responsabilité limitée dont le siège est aux Creusettes, 44330 Vallet, immatriculée au registre du commerce et des sociétés de Nantes sous le numéro 451 383 517. Numéro de TVA intracommunautaire : FR08 451 383 517.</p>
         <p>Directeur de la publication : Stéphane Vendé, gérant.</p>
         <p>Contact : <a href="mailto:contact_editions_m-editer@orange.fr">contact_editions_m-editer@orange.fr</a>.</p>
       </section>

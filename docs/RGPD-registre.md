@@ -2,7 +2,7 @@
 
 Registre tenu par les Éditions M-Éditer (RGPD, article 30). Mis à jour le 22 décembre 2026. Les passages entre crochets sont à compléter par les Éditions.
 
-Responsable du traitement : Éditions M-Éditer, SARL au capital de 2 500 €, Les Creusettes, 44330 Vallet, RCS Nantes 451 383 517, représentée par son gérant Stéphane Vendé. Contact données : contact_editions_m-editer@orange.fr. Pas de délégué à la protection des données obligatoire (pas de suivi à grande échelle ni de données sensibles).
+Responsable du traitement : Éditions M-Éditer, SARL, Les Creusettes, 44330 Vallet, RCS Nantes 451 383 517, représentée par son gérant Stéphane Vendé. Contact données : contact_editions_m-editer@orange.fr. Pas de délégué à la protection des données obligatoire (pas de suivi à grande échelle ni de données sensibles).
 
 ## 1. Les traitements
 
