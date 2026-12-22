@@ -2,7 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 import { db } from "@/db";
 import { aiEnabled, chooseAuthorBooks, chooseFlatteringFrame, chooseOpeningText, proposeArticles, proposeSheet } from "@/lib/ai";
 import { runScheduledTasks } from "@/lib/automation";
-import { purgeRefusedPosts } from "@/lib/discussion";
+import { purgePersonalData } from "@/lib/privacy";
 
 export const dynamic = "force-dynamic";
 // La synchronisation et les propositions de l'IA peuvent prendre plusieurs minutes.
@@ -33,10 +33,11 @@ export async function POST(req: Request) {
     proposeArticles: aiEnabled() ? (input, domains) => proposeArticles(input, domains) : undefined,
     chooseOpening: aiEnabled() ? (question, texts) => chooseOpeningText(question, texts) : undefined,
   });
-  // Messages refusés de la discussion : effacés après trente jours (politique de confidentialité).
-  const refusedPurged = await purgeRefusedPosts(db).catch((e) => {
-    console.error("Purge de la discussion impossible", e);
+  // Durées de conservation de la politique de confidentialité : traces techniques, sessions expirées, messages
+  // refusés de la discussion, comptes inactifs.
+  const purged = await purgePersonalData(db).catch((e) => {
+    console.error("Purge des données personnelles impossible", e);
     return null;
   });
-  return Response.json({ ...result, refusedPurged });
+  return Response.json({ ...result, purged });
 }

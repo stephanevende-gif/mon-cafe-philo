@@ -23,6 +23,7 @@ const MESSAGES: Record<string, { text: string; kind: "ok" | "error" }> = {
   suspendu: { text: "Ce compte est suspendu. Écrivez aux Éditions M-Éditer pour contester cette décision.", kind: "error" },
   // Discussion entre lecteurs.
   charte: { text: "Pour entrer dans la discussion, cochez la case qui dit que vous acceptez la charte.", kind: "error" },
+  age: { text: "Avant 15 ans, il faut l'accord d'un parent pour participer à la discussion. Cochez la case correspondante.", kind: "error" },
   pseudo_invalide: { text: "Le pseudonyme doit faire de 3 à 30 caractères : lettres, chiffres, espaces, points, tirets ou apostrophes.", kind: "error" },
   pseudo_pris: { text: "Ce pseudonyme est déjà pris par un autre lecteur. Choisissez-en un autre.", kind: "error" },
   pseudo_refuse: { text: "Ce pseudonyme ne peut pas être accepté. Choisissez-en un autre.", kind: "error" },

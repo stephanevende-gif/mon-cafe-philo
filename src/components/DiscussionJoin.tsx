@@ -17,8 +17,16 @@ export function DiscussionJoin({ retour, current, reason }: { retour: string; cu
         </span>
       </label>
       {current ? (
-        <input type="hidden" name="charte" value="oui" />
+        <>
+          <input type="hidden" name="charte" value="oui" />
+          <input type="hidden" name="age" value="oui" />
+        </>
       ) : (
+        <>
+        <label className="check">
+          <input type="checkbox" name="age" value="oui" required />{" "}
+          <span>J&apos;ai 15 ans ou plus, ou l&apos;un de mes parents est d&apos;accord pour que je participe à la discussion.</span>
+        </label>
         <label className="check">
           <input type="checkbox" name="charte" value="oui" required />{" "}
           <span>
@@ -26,6 +34,7 @@ export function DiscussionJoin({ retour, current, reason }: { retour: string; cu
             messages sont relus avant publication, notamment par une intelligence artificielle.
           </span>
         </label>
+        </>
       )}
       <div className="row">
         <PendingButton pending="Vérification du pseudonyme…" className={current ? "btn" : "btn primary"}>

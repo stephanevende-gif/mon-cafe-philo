@@ -6,8 +6,9 @@ export function appUrl(path = ""): string {
 
 export async function sendMail(to: string, subject: string, text: string) {
   if (!process.env.SMTP_HOST) {
-    // Développement : pas de serveur d'envoi configuré.
-    console.info(`\n[e-mail non envoyé, SMTP absent] À : ${to}\nObjet : ${subject}\n\n${text}\n`);
+    // Pas de serveur d'envoi configuré. En production, ni l'adresse ni le lien (confidentiel) ne vont dans les journaux.
+    if (process.env.NODE_ENV === "production") console.warn(`[e-mail non envoyé, SMTP absent] Objet : ${subject}`);
+    else console.info(`\n[e-mail non envoyé, SMTP absent] À : ${to}\nObjet : ${subject}\n\n${text}\n`);
     return;
   }
   const transport = nodemailer.createTransport({

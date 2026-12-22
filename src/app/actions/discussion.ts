@@ -41,6 +41,8 @@ export async function joinDiscussionAction(formData: FormData) {
   const back = safeReturn(formData.get("retour"), "/compte");
   const user = await requireUser(back);
   if (formData.get("charte") !== "oui") redirect(withParam(back, "message=charte", "#discussion"));
+  // Consentement d'un mineur de moins de 15 ans : avec l'accord d'un parent (loi Informatique et Libertés, art. 45).
+  if (formData.get("age") !== "oui") redirect(withParam(back, "message=age", "#discussion"));
   if (await hitLimit(db, `pseudo:${user.id}`, 10, 60 * 60 * 1000)) redirect(withParam(back, "message=limite", "#discussion"));
   const result = await joinDiscussion(db, user.id, String(formData.get("pseudonyme") ?? ""), moderate);
   if (!result.ok) {

@@ -1,9 +1,15 @@
 import { and, eq, gte, lt, count } from "drizzle-orm";
 import type { Db } from "@/db";
 import { rateEvents } from "@/db/schema";
+import { createHash } from "node:crypto";
+
+// Les compteurs portent sur une adresse IP ou une adresse e-mail : seule leur empreinte est enregistrée (RGPD,
+// minimisation), et les traces sont effacées après 24 heures (purgePersonalData).
+const fingerprint = (bucket: string) => createHash("sha256").update(`cafe-philo:${bucket}`).digest("base64url");
 
 // Enregistre une tentative et indique si la limite est dépassée sur la fenêtre donnée.
-export async function hitLimit(db: Db, bucket: string, limit: number, windowMs: number): Promise<boolean> {
+export async function hitLimit(db: Db, rawBucket: string, limit: number, windowMs: number): Promise<boolean> {
+  const bucket = fingerprint(rawBucket);
   const since = new Date(Date.now() - windowMs);
   const [{ n }] = await db
     .select({ n: count() })
