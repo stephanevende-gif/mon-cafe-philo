@@ -37,3 +37,11 @@ C'est pourquoi la page « Je suis » pose, avant la version 3, le problème à s
 - **Recherche** : `/textes` (mot, auteur, notion) et `/textes/[id]` (texte entier, mots surlignés, sujets du bac). Comparaison sans accents ; chaque mot cherché est un début de mot (« désirs » trouve désir, désirer). Réservé aux lecteurs dont l'accès est actif, comme les archives.
 - **Colonne de droite** : « Un mot à éclaircir ? » et « Rechercher un texte » sur « Je pense » (les deux temps) et « Je suis ». Sur « Donc ? », les deux outils sont à côté de la vidéo, sous les notes d'écoute.
 - **Droits** : décision de Stéphane, tous les textes sont affichés en entier au titre du droit de citation, y compris ceux d'auteurs morts il y a moins de 70 ans.
+
+## Discussion entre lecteurs (22 décembre 2026, PR 38)
+
+- Tables `discussion_members` (pseudonyme, acceptation de la charte, exclusion), `discussion_posts` (réflexions partagées et réponses, état `publie` / `en_attente` / `refuse` / `retire`), `discussion_reports` (migration 0014).
+- Logique : `src/lib/discussion.ts` ; actions : `src/app/actions/discussion.ts` ; pages : `/discussion/[fiche]`, `/admin/discussion`, rubriques dans `/compte` et « Je suis ».
+- Charte : `src/lib/charte.ts`, source unique pour les conditions d'utilisation et pour la relecture par l'IA (`moderateMessage` dans `src/lib/ai.ts`).
+- Décision de Stéphane : l'IA modère, les cas très douteux vont à Stéphane. Sans IA disponible, tout attend l'équipe.
+- Bilan : `docs/bilans/bilan-discussion-entre-lecteurs.md`.
