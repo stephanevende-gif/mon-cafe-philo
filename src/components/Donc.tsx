@@ -14,8 +14,6 @@ import { YouTubePlayer } from "./YouTubePlayer";
 import { AccessEnded } from "./AccessEnded";
 import { SiteFoot } from "./SiteFoot";
 import { Notice } from "./Notice";
-import { Dictionnaire } from "./Dictionnaire";
-import { RechercheTexte } from "./RechercheTexte";
 import { Outils } from "./Outils";
 import { NotesEcoute } from "./NotesEcoute";
 
@@ -97,15 +95,10 @@ export async function Donc({ ctx, message }: { ctx: JourneyContext; message?: st
               </div>
               <div className="aside-notes">
                 <NotesEcoute sheetId={d.sheet.id} initial={note ?? EMPTY_NOTE} />
-                <Dictionnaire />
-                <RechercheTexte retour={here} />
               </div>
             </div>
           </div>
         )}
-
-        {/* Sans vidéo courte, les outils restent à portée de main avant la réflexion. */}
-        {!d.short && <div className="outils-seuls"><Outils retour={here} /></div>}
 
         <div className="reflexion stack">
           {entries.length === 0 ? (
@@ -131,7 +124,10 @@ export async function Donc({ ctx, message }: { ctx: JourneyContext; message?: st
                   <textarea name="texte" id="texte" maxLength={8000} placeholder="Nuancer, compléter, objecter à ma propre pensée…" style={{ minHeight: 130 }} />
                   <span className="hint">Votre première réflexion reste intacte.</span>
                 </label>
-                <div className="row"><button className="btn primary" type="submit">Enregistrer ma version 2</button></div>
+                <div className="row">
+                  <button className="btn primary" type="submit">Enregistrer ma version 2</button>
+                  <Link className="btn" href={`${ctx.base}/je-suis`}>Passer à la suite sans écrire →</Link>
+                </div>
               </form>
             </>
           ) : (
@@ -175,6 +171,9 @@ export async function Donc({ ctx, message }: { ctx: JourneyContext; message?: st
           </div>
         )}
 
+        {/* Colonne de droite : les outils, toujours à portée de main, puis le livre de l'auteur. */}
+        <div className="donc-side">
+          <Outils retour={here} />
         {d.book && (
           <div className="book">
             <span className="eyebrow" style={{ gridColumn: "1 / -1" }}>Pour aller plus loin · un livre M-Éditer</span>
@@ -192,6 +191,7 @@ export async function Donc({ ctx, message }: { ctx: JourneyContext; message?: st
             </div>
           </div>
         )}
+        </div>
       </div>
       <div className="row" style={{ marginTop: 32 }}>
         <Link className="btn primary" href={`${ctx.base}/je-suis`}>Revenir à ma réflexion : Je suis →</Link>
