@@ -15,6 +15,7 @@ import { AccessEnded } from "./AccessEnded";
 import { SiteFoot } from "./SiteFoot";
 import { Notice } from "./Notice";
 import { Dictionnaire } from "./Dictionnaire";
+import { RechercheTexte } from "./RechercheTexte";
 import { NotesEcoute } from "./NotesEcoute";
 
 export async function Donc({ ctx, message }: { ctx: JourneyContext; message?: string }) {
@@ -96,6 +97,7 @@ export async function Donc({ ctx, message }: { ctx: JourneyContext; message?: st
               <div className="aside-notes">
                 <NotesEcoute sheetId={d.sheet.id} initial={note ?? EMPTY_NOTE} />
                 <Dictionnaire />
+                <RechercheTexte retour={here} />
               </div>
             </div>
           </div>

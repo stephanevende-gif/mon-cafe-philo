@@ -14,6 +14,7 @@ import { Pledge } from "./Pledge";
 import { AccessLine } from "./AccessLine";
 import { Notice } from "./Notice";
 import { SiteFoot } from "./SiteFoot";
+import { Outils } from "./Outils";
 
 // « Je pense » en deux temps. D'abord la question ouverte, première branche de l'alternative, avec un court texte de
 // philosophie quand la fiche en a un : le lecteur peut noter sa réponse, ou passer à la suite sans écrire. Ensuite, la
@@ -159,6 +160,7 @@ export async function JePense({ ctx, message, temps }: { ctx: JourneyContext; me
           )}
         </div>
         <aside className="aside">
+          {sheet && <Outils retour={firstTime ? `${here}?temps=1` : second} />}
           <Pledge />
           <p className="motto">Cinq minutes par jour pour exercer sa pensée. Toute une vie pour apprendre à philosopher.</p>
           {access && <AccessLine access={access} />}

@@ -392,3 +392,12 @@ th { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color:
 .premier-temps .meta { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--gris); font-weight: 700; }
 .premier-temps p { font-family: var(--serif); white-space: pre-wrap; }
 
+
+/* Outils de la colonne de droite et recherche de textes. */
+.outils { display: flex; flex-direction: column; gap: 12px; }
+.list.textes .extrait { font-family: var(--serif); font-size: 1.05rem; line-height: 1.5; color: var(--nuit); }
+.textes mark, .texte-seul mark { background: #f3e3b5; color: inherit; padding: 0 1px; border-radius: 2px; }
+.auteurs { line-height: 1.9; }
+@media print { .texte-seul mark { background: none; font-weight: 600; } }
+.aside .outils { grid-column: 1 / -1; }
+.pager { align-items: center; gap: 16px; }
