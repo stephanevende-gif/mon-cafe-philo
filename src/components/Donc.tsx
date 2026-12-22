@@ -16,6 +16,7 @@ import { SiteFoot } from "./SiteFoot";
 import { Notice } from "./Notice";
 import { Dictionnaire } from "./Dictionnaire";
 import { RechercheTexte } from "./RechercheTexte";
+import { Outils } from "./Outils";
 import { NotesEcoute } from "./NotesEcoute";
 
 export async function Donc({ ctx, message }: { ctx: JourneyContext; message?: string }) {
@@ -102,6 +103,9 @@ export async function Donc({ ctx, message }: { ctx: JourneyContext; message?: st
             </div>
           </div>
         )}
+
+        {/* Sans vidéo courte, les outils restent à portée de main avant la réflexion. */}
+        {!d.short && <div className="outils-seuls"><Outils retour={here} /></div>}
 
         <div className="reflexion stack">
           {entries.length === 0 ? (
