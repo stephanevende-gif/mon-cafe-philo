@@ -291,6 +291,65 @@ export const philoTexts = pgTable("philo_texts", {
   search: text("search").notNull(),
 });
 
+// Discussion entre lecteurs. Un lecteur y entre sous un pseudonyme, jamais sous son nom ni son adresse.
+// L'inscription est un choix explicite (acceptation de la charte) ; la désinscription retire toutes ses contributions.
+export const discussionMembers = pgTable(
+  "discussion_members",
+  {
+    userId: uuid("user_id").primaryKey().references(() => users.id, { onDelete: "cascade" }),
+    pseudonym: text("pseudonym").notNull(),
+    charterAcceptedAt: timestamp("charter_accepted_at", { withTimezone: true }).notNull(),
+    // Exclusion de la discussion décidée par l'équipe (le compte et le carnet restent intacts).
+    bannedAt: timestamp("banned_at", { withTimezone: true }),
+    createdAt: createdAt(),
+  },
+  // Pseudonyme unique, sans tenir compte des majuscules (index sur lower(pseudonym), migration 0015).
+);
+
+// « en_attente » : message jugé douteux par la relecture automatique, ou relecture impossible : il attend l'équipe.
+// « refuse » : message contraire à la charte, visible de son seul auteur, avec l'explication.
+// « retire » : message retiré par son auteur ou par l'équipe ; il ne garde ni texte ni auteur.
+export const postStatusEnum = pgEnum("discussion_post_status", ["publie", "en_attente", "refuse", "retire"]);
+
+export const discussionPosts = pgTable(
+  "discussion_posts",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    // Vide quand le message a été retiré : rien ne relie plus le message à son auteur.
+    userId: uuid("user_id").references(() => users.id, { onDelete: "set null" }),
+    sheetId: uuid("sheet_id").notNull().references(() => sheets.id, { onDelete: "cascade" }),
+    // Vide pour une réflexion partagée ; sinon la réflexion à laquelle on répond.
+    parentId: uuid("parent_id"),
+    // Version du carnet dont la réflexion partagée est la copie (le carnet, lui, reste privé).
+    notebookEntryId: uuid("notebook_entry_id").references(() => notebookEntries.id, { onDelete: "set null" }),
+    body: text("body").notNull(),
+    status: postStatusEnum("status").notNull(),
+    // Explication de la relecture (automatique ou humaine), montrée à l'auteur en cas de refus ou d'attente.
+    moderationReason: text("moderation_reason"),
+    // « ia » ou « equipe ».
+    moderatedBy: text("moderated_by").$type<"ia" | "equipe">(),
+    moderatedAt: timestamp("moderated_at", { withTimezone: true }),
+    createdAt: createdAt(),
+  },
+  (t) => [index("discussion_posts_sheet_idx").on(t.sheetId, t.createdAt), index("discussion_posts_user_idx").on(t.userId)],
+);
+
+export const discussionReports = pgTable(
+  "discussion_reports",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    postId: uuid("post_id").notNull().references(() => discussionPosts.id, { onDelete: "cascade" }),
+    reporterId: uuid("reporter_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    reason: text("reason").notNull(),
+    // Signalement traité par l'équipe (message maintenu ou retiré).
+    resolvedAt: timestamp("resolved_at", { withTimezone: true }),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("discussion_reports_once_idx").on(t.postId, t.reporterId)],
+);
+
+export type DiscussionPost = typeof discussionPosts.$inferSelect;
+
 // Textes de la base gardés par un lecteur dans son carnet.
 export const savedTexts = pgTable(
   "saved_texts",
