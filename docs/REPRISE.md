@@ -44,3 +44,10 @@ C'est pourquoi la page « Je suis » pose, avant la version 3, le problème à s
 - **« Approfondir »** : trois textes de la base proches de la question (hors texte d'introduction), avec lien vers le texte entier.
 - **Textes gardés** : table `saved_texts` (migration 0014). Sur la page d'un texte : garder dans le carnet, citer la sélection dans « Je suis » (la citation est ajoutée à la zone de réflexion), télécharger en Word, imprimer. « Mes fiches » liste les textes gardés.
 - **Mode sombre** : la PR 31 a été reprise dans la PR 36, conflits résolus.
+
+## Stabilisation et sécurité (22 décembre 2026)
+
+- Version stable étiquetée `stable-2026-12-22` sur GitHub : point de retour en cas de problème.
+- Dépendances : `npm audit fix` sans changement de version majeure. Restent signalées, à traiter dans une mise à jour dédiée (versions majeures) : drizzle-orm (injection par identifiants SQL : l'application n'utilise que des identifiants fixes), nodemailer (paramètres SMTP fournis par l'application, pas par les lecteurs), zod 3 → 4 (utilisé par les appels à l'IA), next 15 → 16.
+- En-tête HSTS ajouté aux en-têtes de sécurité.
+- Vérification des 264 références identifiées d'après le passage : `verification-264-references.csv` dans les fichiers du projet. Aucune attribution contredite.
