@@ -54,6 +54,8 @@ export async function JeSuis({ ctx, message, showProblem = false }: { ctx: Journ
   const helpSolution = entries.length >= 2 && !!ctx.sheet.solutionQuestion;
   const prompt = nextPrompt(entries.length, helpSolution);
   const attempt = note?.probleme?.trim() || "";
+  // Passer sans écrire : vers la piste si rien n'est encore écrit, sinon vers la fiche de travail ou l'approfondissement.
+  const skipTo = entries.length === 0 ? `${ctx.base}/donc` : hasMore ? `${ctx.base}/approfondir` : `${ctx.base}/fiche-de-travail`;
 
   return (
     <main className="page">
@@ -66,7 +68,9 @@ export async function JeSuis({ ctx, message, showProblem = false }: { ctx: Journ
             <span className="theme">Mon carnet · privé · <a href="/mes-fiches">toutes mes fiches</a></span>
           </div>
           <Notice code={message} />
-          {entries.length === 0 ? (
+          {/* À l'étape du problème, le rappel des versions 1 et 2 brouillerait la réflexion : elles restent dans
+              « Toutes mes versions », la fiche de travail et Mes fiches. */}
+          {helpSolution ? null : entries.length === 0 ? (
             <p className="muted">Vous n&apos;avez encore rien écrit sur cette question. Votre première réflexion commence ici.</p>
           ) : (
             <div className="stack">
@@ -88,11 +92,7 @@ export async function JeSuis({ ctx, message, showProblem = false }: { ctx: Journ
           )}
           {helpSolution && (
             <section className="probleme" id="probleme" aria-labelledby="probleme-titre">
-              <span className="step-label">Pour aller plus loin</span>
-              <p className="principe">
-                On ne philosophe pas vraiment tant que l&apos;on ne pose pas un problème, qu&apos;on ne l&apos;instruit pas et qu&apos;on ne s&apos;y confronte pas pour le
-                surmonter, avec et pour les autres. Les solutions évidentes et les réponses sans analyse sont sources d&apos;erreur, et même de faute.
-              </p>
+              <span className="step-label">Poser le problème</span>
               {!attempt && !showProblem ? (
                 <div className="corps">
                   <h2 id="probleme-titre" className="invite">À vous : quel est le problème à surmonter&nbsp;?</h2>
@@ -153,7 +153,10 @@ export async function JeSuis({ ctx, message, showProblem = false }: { ctx: Journ
               <textarea name="texte" id="texte" maxLength={8000} placeholder={prompt.placeholder} style={{ minHeight: 130 }} />
               <span className="hint">Les versions précédentes restent intactes.</span>
             </label>
-            <div className="row"><button className="btn primary" type="submit">Enregistrer une nouvelle version</button></div>
+            <div className="row">
+              <button className="btn primary" type="submit">Enregistrer une nouvelle version</button>
+              <a className="btn" href={skipTo}>Passer à la suite sans écrire →</a>
+            </div>
             <CitationEnAttente />
           </form>
           {entries.length > 2 && (
@@ -195,6 +198,15 @@ export async function JeSuis({ ctx, message, showProblem = false }: { ctx: Journ
         </div>
         <aside className="side">
           <Outils retour={here} />
+          {helpSolution && (
+            <div className="rappel-probleme">
+              <span className="step-label">Pourquoi poser un problème</span>
+              <p className="principe">
+                On ne philosophe pas vraiment tant que l&apos;on ne pose pas un problème, qu&apos;on ne l&apos;instruit pas et qu&apos;on ne s&apos;y confronte pas pour le
+                surmonter, avec et pour les autres. Les solutions évidentes et les réponses sans analyse sont sources d&apos;erreur, et même de faute.
+              </p>
+            </div>
+          )}
           <div className="stack" style={{ gap: 10 }}>
             <span className="step-label" style={{ color: "var(--nuit)" }}>La discussion du jour</span>
             <p className="charte">« Toutes les idées peuvent être discutées. Toutes les personnes doivent être respectées. »</p>
