@@ -248,10 +248,6 @@ th { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color:
   .book .cover { width: 220px; }
   .book .info { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
   .versions { grid-template-columns: 1fr 1fr; }
-  .probleme { grid-template-columns: 1fr 220px; column-gap: 28px; }
-  .probleme .step-label { grid-column: 1 / -1; }
-  .probleme .corps { grid-column: 1; grid-row: 2; }
-  .probleme .principe { grid-column: 2; grid-row: 2; align-self: start; margin-top: 4px; }
 }
 
 /* ---------- ordinateur ---------- */
@@ -272,7 +268,8 @@ th { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color:
   .donc .reflexion { grid-area: reflexion; }
   .donc .loin { grid-area: loin; }
   .donc .seal-slot { grid-area: seal; }
-  .donc .book { grid-area: book; display: flex; flex-direction: column; text-align: center; border-top: 0; border-left: 1px solid var(--filet); padding: 0 0 0 40px; align-self: start; }
+  .donc .donc-side { grid-area: book; display: flex; flex-direction: column; gap: 32px; border-left: 1px solid var(--filet); padding: 0 0 0 40px; align-self: start; }
+  .donc .book { display: flex; flex-direction: column; text-align: center; border-top: 0; padding: 0; }
   .donc .book .cover { width: 100%; }
   .donc .book .info { align-items: center; }
   .suis { grid-template-columns: 1fr 400px; gap: 64px; }
@@ -419,7 +416,9 @@ th { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color:
 .auteurs { line-height: 1.9; }
 @media print { .texte-seul mark { background: none; font-weight: 600; } }
 .aside .outils { grid-column: 1 / -1; }
-.outils-seuls { max-width: 420px; margin: 8px 0 24px; }
+.donc-side { display: flex; flex-direction: column; gap: 28px; }
+.rappel-probleme { display: grid; gap: 8px; }
+.rappel-probleme .principe { font-size: .95rem; font-style: italic; line-height: 1.55; color: var(--gris); border-left: 2px solid var(--sepia); padding-left: 14px; margin: 0; }
 .pager { align-items: center; gap: 16px; }
 
 /* Discussion entre lecteurs */
