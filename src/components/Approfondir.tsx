@@ -3,6 +3,8 @@ import { currentAccess, requireUser } from "@/lib/auth";
 import { formatDayLong } from "@/lib/dates";
 import type { JourneyContext } from "@/lib/journey";
 import { getSheetDetails } from "@/lib/sheets";
+import { openingCandidates } from "@/lib/base-openings";
+import { excerpt, referenceOf } from "@/lib/philo-texts";
 import { Steps } from "./Steps";
 import { Question } from "./Question";
 import { AccessEnded } from "./AccessEnded";
@@ -25,7 +27,12 @@ export async function Approfondir({ ctx }: { ctx: JourneyContext }) {
   const articles = ctx.sheet.pressArticles ?? [];
   const authorBooks = ctx.sheet.authorBooks ?? [];
   const author = authorBooks.length ? ((await getSheetDetails(db, ctx.sheet)).short?.speaker ?? null) : null;
-  const empty = !articles.length && !ctx.sheet.readings?.length && !(author && authorBooks.length);
+  // Trois textes de la base proches de la question, autres que son texte d'introduction.
+  const related = await openingCandidates(db, ctx.sheet, 3, {
+    allowUsed: true,
+    exclude: ctx.sheet.openingText?.textId ? [ctx.sheet.openingText.textId] : [],
+  });
+  const empty = !articles.length && !ctx.sheet.readings?.length && !(author && authorBooks.length) && !related.length;
 
   return (
     <main className="page">
@@ -78,6 +85,23 @@ export async function Approfondir({ ctx }: { ctx: JourneyContext }) {
                     {r.part && <span className="partie">{r.part}</span>}
                     <p>{r.description}</p>
                   </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+        {related.length > 0 && (
+          <section className="lectures textes-lies" aria-labelledby="textes-titre">
+            <span className="step-label">Des textes à lire</span>
+            <h2 id="textes-titre" className="invite">Trois textes de philosophes pour nourrir votre réflexion</h2>
+            <ol className="list textes">
+              {related.map((t) => (
+                <li key={t.id}>
+                  <a className="item" href={`/textes/${t.id}?retour=${encodeURIComponent(here)}`}>
+                    <span className="small muted">{referenceOf(t)} · {t.notions.join(", ")}</span>
+                    <span className="extrait">{excerpt(t.body, undefined, 220).before}</span>
+                    <span className="voir small">Lire le texte entier →</span>
+                  </a>
                 </li>
               ))}
             </ol>

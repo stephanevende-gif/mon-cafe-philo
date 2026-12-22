@@ -441,3 +441,6 @@ th { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color:
 /* Mots surlignés de la recherche, en mode sombre. */
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) mark { background: #6b5521; } }
 :root[data-theme="dark"] mark { background: #6b5521; }
+.outils-texte { gap: 10px; flex-wrap: wrap; }
+/* « Je pense » : annonce du texte entre la question ouverte et le texte. */
+.pour-commencer { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--sepia); margin: 4px 0 -12px; }

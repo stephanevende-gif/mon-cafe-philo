@@ -57,6 +57,8 @@ export interface OpeningText {
   // Édition ou traduction suivie, et adresse où le texte peut être vérifié.
   edition?: string;
   url?: string;
+  // Texte pris dans la base de textes de philosophie (philo_texts.id), choisi automatiquement pour la question.
+  textId?: number;
 }
 
 export const roleEnum = pgEnum("role", ["membre", "editeur", "admin"]);
@@ -288,6 +290,17 @@ export const philoTexts = pgTable("philo_texts", {
   body: text("body").notNull(),
   search: text("search").notNull(),
 });
+
+// Textes de la base gardés par un lecteur dans son carnet.
+export const savedTexts = pgTable(
+  "saved_texts",
+  {
+    userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    textId: integer("text_id").notNull().references(() => philoTexts.id, { onDelete: "cascade" }),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("saved_texts_idx").on(t.userId, t.textId)],
+);
 
 export type User = typeof users.$inferSelect;
 export type PhiloText = typeof philoTexts.$inferSelect;
