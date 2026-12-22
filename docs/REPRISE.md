@@ -47,7 +47,7 @@ C'est pourquoi la page « Je suis » pose, avant la version 3, le problème à s
 
 ## Stabilisation et sécurité (22 décembre 2026)
 
-- Version stable étiquetée `stable-2026-12-22` sur GitHub : point de retour en cas de problème.
+- Version stable : le commit `b6b6758` de main (22 décembre 2026) est le point de retour en cas de problème. L'étiquette Git n'a pas pu être créée depuis l'environnement de travail ; elle peut l'être sur GitHub (Releases > Draft a new release, sur ce commit).
 - Dépendances : `npm audit fix` sans changement de version majeure. Restent signalées, à traiter dans une mise à jour dédiée (versions majeures) : drizzle-orm (injection par identifiants SQL : l'application n'utilise que des identifiants fixes), nodemailer (paramètres SMTP fournis par l'application, pas par les lecteurs), zod 3 → 4 (utilisé par les appels à l'IA), next 15 → 16.
 - En-tête HSTS ajouté aux en-têtes de sécurité.
 - Vérification des 264 références identifiées d'après le passage : `verification-264-references.csv` dans les fichiers du projet. Aucune attribution contredite.
