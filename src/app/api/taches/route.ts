@@ -2,6 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 import { db } from "@/db";
 import { aiEnabled, chooseAuthorBooks, chooseFlatteringFrame, proposeArticles, proposeSheet } from "@/lib/ai";
 import { runScheduledTasks } from "@/lib/automation";
+import { purgeRefusedPosts } from "@/lib/discussion";
 
 export const dynamic = "force-dynamic";
 // La synchronisation et les propositions de l'IA peuvent prendre plusieurs minutes.
@@ -31,5 +32,10 @@ export async function POST(req: Request) {
     chooseBooks: aiEnabled() ? (question, titles) => chooseAuthorBooks(question, titles) : undefined,
     proposeArticles: aiEnabled() ? (input, domains) => proposeArticles(input, domains) : undefined,
   });
-  return Response.json(result);
+  // Messages refusés de la discussion : effacés après trente jours (politique de confidentialité).
+  const refusedPurged = await purgeRefusedPosts(db).catch((e) => {
+    console.error("Purge de la discussion impossible", e);
+    return null;
+  });
+  return Response.json({ ...result, refusedPurged });
 }

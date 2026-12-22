@@ -13,6 +13,10 @@ import { AccessEnded } from "./AccessEnded";
 import { Notice } from "./Notice";
 import { SiteFoot } from "./SiteFoot";
 import { Outils } from "./Outils";
+import { PendingButton } from "./PendingButton";
+import { shareReflectionAction } from "@/app/actions/discussion";
+import { countShared, getMember, sharedEntryIds } from "@/lib/discussion";
+import { CHARTE_DEVISE } from "@/lib/charte";
 
 const STAGE_LABEL = { je_pense: "Je pense", donc: "Donc ?", je_suis: "Je suis" } as const;
 
@@ -25,7 +29,7 @@ function nextPrompt(count: number, helpSolution: boolean): { invite?: string; no
   if (count === 2 && helpSolution)
     return {
       invite: "À vous de jouer : quelle solution proposeriez-vous ?",
-      note: "Il n'y a pas de réponse attendue. Votre solution vous appartient : elle reste dans votre carnet, et vous pourrez bientôt la partager pour en débattre avec d'autres lecteurs.",
+      note: "Il n'y a pas de réponse attendue. Votre solution vous appartient : elle reste dans votre carnet, et vous pouvez la partager pour en débattre avec d'autres lecteurs.",
       label: `${label} : ma solution`,
       placeholder: "Pour tenir les deux exigences à la fois, je propose…",
     };
@@ -46,7 +50,15 @@ export async function JeSuis({ ctx, message, showProblem = false }: { ctx: Journ
       </main>
     );
   }
-  const [entries, note] = await Promise.all([listEntries(db, user.id, ctx.sheet.id), getNote(db, user.id, ctx.sheet.id)]);
+  const [entries, note, member, shared, sharedCount] = await Promise.all([
+    listEntries(db, user.id, ctx.sheet.id),
+    getNote(db, user.id, ctx.sheet.id),
+    getMember(db, user.id),
+    sharedEntryIds(db, user.id, ctx.sheet.id),
+    countShared(db, ctx.sheet.id),
+  ]);
+  const discussion = `/discussion/${ctx.sheet.id}`;
+  const shareable = entries.filter((e) => !shared.has(e.id));
   const hasMore = !!(ctx.sheet.pressArticles?.length || ctx.sheet.readings?.length || ctx.sheet.authorBooks?.length);
   const shown = entries.length > 2 ? [entries[0], entries[entries.length - 1]] : entries;
   // À partir de la version 3, le lecteur est invité à proposer sa solution au problème posé par la question.
@@ -154,6 +166,46 @@ export async function JeSuis({ ctx, message, showProblem = false }: { ctx: Journ
             </label>
             <div className="row"><button className="btn primary" type="submit">Enregistrer une nouvelle version</button></div>
           </form>
+          {entries.length >= 1 && (
+            <section className="partager stack" id="partager">
+              <span className="step-label">Partager ma réflexion</span>
+              {!member ? (
+                <p>
+                  Votre carnet reste privé. Si vous le souhaitez, vous pouvez partager une de vos versions avec les autres lecteurs,
+                  sous un pseudonyme, et en débattre. <a href={`${discussion}#discussion`}>Entrer dans la discussion</a>
+                </p>
+              ) : member.bannedAt ? (
+                <p className="small muted">Vous avez été exclu de la discussion : vous ne pouvez plus y partager de réflexion.</p>
+              ) : shareable.length === 0 ? (
+                <p>Toutes vos versions sont déjà partagées. <a href={discussion}>Voir la discussion</a></p>
+              ) : (
+                <form action={shareReflectionAction} className="stack">
+                  <input type="hidden" name="fiche" value={ctx.sheet.id} />
+                  <input type="hidden" name="retour" value={here} />
+                  <p className="small">
+                    Choisissez la version à publier sous votre pseudonyme <b>{member.pseudonym}</b>. Seule cette version sort de votre
+                    carnet ; le reste demeure privé. Vous pourrez la retirer à tout moment.
+                  </p>
+                  <fieldset className="versions-choix">
+                    <legend className="visually-hidden">Version à partager</legend>
+                    {shareable.map((e, i) => (
+                      <label key={e.id}>
+                        <input type="radio" name="version" value={e.id} defaultChecked={i === shareable.length - 1} required />
+                        <span>
+                          <span className="eyebrow">Version {e.version} · {STAGE_LABEL[e.stage]}</span>
+                          <span className="extrait">{e.body}</span>
+                        </span>
+                      </label>
+                    ))}
+                  </fieldset>
+                  <div className="row">
+                    <PendingButton pending="Relecture selon la charte…">Partager cette version</PendingButton>
+                    <a className="btn" href={discussion}>Voir la discussion</a>
+                  </div>
+                </form>
+              )}
+            </section>
+          )}
           {entries.length > 2 && (
             <details>
               <summary className="small" style={{ cursor: "pointer", fontWeight: 600 }}>Toutes mes versions ({entries.length})</summary>
@@ -195,8 +247,16 @@ export async function JeSuis({ ctx, message, showProblem = false }: { ctx: Journ
           <Outils retour={here} />
           <div className="stack" style={{ gap: 10 }}>
             <span className="step-label" style={{ color: "var(--nuit)" }}>La discussion du jour</span>
-            <p className="charte">« Toutes les idées peuvent être discutées. Toutes les personnes doivent être respectées. »</p>
-            <p className="pending">La discussion entre lecteurs ouvrira prochainement. Votre carnet reste privé : rien n&apos;y sera publié sans votre choix explicite.</p>
+            <p className="charte">« {CHARTE_DEVISE} »</p>
+            <p className="small">
+              {sharedCount === 0
+                ? "Aucune réflexion partagée pour l'instant sur cette question."
+                : sharedCount === 1
+                  ? "Une réflexion partagée par un lecteur."
+                  : `${sharedCount} réflexions partagées par les lecteurs.`}{" "}
+              Votre carnet reste privé : rien n&apos;y est publié sans votre choix explicite.
+            </p>
+            <a className="btn" href={discussion}>Ouvrir la discussion</a>
           </div>
           <AccessLine access={access} />
           <Support />

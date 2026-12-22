@@ -99,6 +99,13 @@
       "when": 1793366400000,
       "tag": "0013_textes_philosophie",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1793450000000,
+      "tag": "0014_discussion_entre_lecteurs",
+      "breakpoints": true
     }
   ]
 }

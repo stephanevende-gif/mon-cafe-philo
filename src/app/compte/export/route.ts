@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { accessPeriods, listeningNotes, notebookEntries, sheets } from "@/db/schema";
 import { currentUser } from "@/lib/auth";
+import { exportDiscussion } from "@/lib/discussion";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +11,7 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   const user = await currentUser();
   if (!user) return NextResponse.redirect(new URL("/connexion?suite=/compte", process.env.APP_URL ?? "http://localhost:3000"));
-  const [carnet, acces, notesEcoute] = await Promise.all([
+  const [carnet, acces, notesEcoute, discussion] = await Promise.all([
     db
       .select({
         question: sheets.question,
@@ -33,6 +34,7 @@ export async function GET() {
       .innerJoin(sheets, eq(sheets.id, listeningNotes.sheetId))
       .where(eq(listeningNotes.userId, user.id))
       .orderBy(asc(listeningNotes.createdAt)),
+    exportDiscussion(db, user.id),
   ]);
   const body = {
     exporteLe: new Date().toISOString(),
@@ -40,6 +42,7 @@ export async function GET() {
     acces,
     carnet,
     notesEcoute,
+    discussion,
   };
   return new NextResponse(JSON.stringify(body, null, 2), {
     headers: {

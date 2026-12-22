@@ -1,5 +1,7 @@
 "use server";
 
+import { leaveDiscussion } from "@/lib/discussion";
+
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { eq } from "drizzle-orm";
@@ -136,6 +138,8 @@ export async function deleteAccount(formData: FormData) {
     formData.get("confirmation") === "SUPPRIMER" &&
     (await verifyPassword(user.passwordHash, String(formData.get("motdepasse") ?? "")));
   if (!ok) redirect("/compte?message=confirmation");
+  // La discussion d'abord : les messages sont retirés comme à la désinscription (sans texte ni auteur).
+  await leaveDiscussion(db, user.id);
   // Les sessions, le carnet et les périodes d'accès sont supprimés en cascade.
   await db.delete(users).where(eq(users.id, user.id));
   await closeSession();

@@ -8,16 +8,20 @@ import { PAID_DAYS, PRICE_CENTS, nextPaidPeriod } from "@/lib/access";
 import { currentAccess, requireUser } from "@/lib/auth";
 import { formatDate } from "@/lib/dates";
 import { deleteAccount, logout, resendVerification, updateProfile } from "../actions/auth";
+import { leaveDiscussionAction } from "../actions/discussion";
+import { getMember } from "@/lib/discussion";
+import { DiscussionJoin } from "@/components/DiscussionJoin";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Mon compte" };
 
 const KIND = { essai: "Essai gratuit", paiement: "Accès payé", attribution: "Accès offert" } as const;
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ message?: string }> }) {
+export default async function Page({ searchParams }: { searchParams: Promise<{ message?: string; raison?: string }> }) {
   const user = await requireUser("/compte");
   const access = (await currentAccess())!;
-  const { message } = await searchParams;
+  const { message, raison } = await searchParams;
+  const member = await getMember(db, user.id);
   const periods = await db.select().from(accessPeriods).where(eq(accessPeriods.userId, user.id)).orderBy(desc(accessPeriods.startsAt));
   const next = nextPaidPeriod(periods, new Date());
 
@@ -67,14 +71,53 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
           </form>
         </section>
 
+        <section className="stack" id="discussion">
+          <h2>La discussion entre lecteurs</h2>
+          {!member ? (
+            <>
+              <p>
+                Partagez, si vous le souhaitez, une version de votre carnet avec les autres lecteurs et discutez-en. Vous y
+                participez sous un pseudonyme ; votre nom et votre adresse e-mail n&apos;apparaissent jamais. Vous pouvez retirer vos
+                messages ou quitter la discussion à tout moment.
+              </p>
+              <DiscussionJoin retour="/compte" reason={message === "pseudo_refuse" ? raison : undefined} />
+            </>
+          ) : member.bannedAt ? (
+            <p className="notice error">
+              Vous avez été exclu de la discussion le {formatDate(member.bannedAt)}. Vous pouvez demander un réexamen aux Éditions
+              M-Éditer, en écrivant depuis l&apos;adresse de votre compte.
+            </p>
+          ) : (
+            <>
+              <p>
+                Vous participez sous le pseudonyme <b>{member.pseudonym}</b>, depuis le {formatDate(member.charterAcceptedAt)}. Pour
+                partager une réflexion, ouvrez la page « Je suis » d&apos;une question.
+              </p>
+              <DiscussionJoin retour="/compte" current={member.pseudonym} reason={message === "pseudo_refuse" ? raison : undefined} />
+              <details>
+                <summary style={{ cursor: "pointer", fontWeight: 600 }}>Quitter la discussion</summary>
+                <form action={leaveDiscussionAction} className="field-group" style={{ marginTop: 12 }}>
+                  <p className="small">
+                    Toutes vos réflexions partagées et toutes vos réponses sont retirées. Une réflexion à laquelle d&apos;autres ont
+                    répondu laisse la mention « Réflexion retirée par son auteur », sans texte ni pseudonyme. Votre carnet reste intact,
+                    et vous pourrez revenir plus tard.
+                  </p>
+                  <label className="check"><input type="checkbox" name="confirmation" value="oui" required /> <span>Je confirme : retirer toutes mes contributions.</span></label>
+                  <button className="btn danger" type="submit">Quitter la discussion</button>
+                </form>
+              </details>
+            </>
+          )}
+        </section>
+
         <section className="stack">
           <h2>Mes données</h2>
-          <p>Votre carnet est privé. Vous pouvez en télécharger une copie complète à tout moment, au format JSON.</p>
+          <p>Votre carnet est privé. Vous pouvez télécharger à tout moment une copie complète de vos données (compte, carnet, notes, discussion), au format JSON.</p>
           <a className="btn" href="/compte/export">Télécharger mes données</a>
           <details>
             <summary style={{ cursor: "pointer", fontWeight: 600 }}>Supprimer mon compte</summary>
             <form action={deleteAccount} className="field-group" style={{ marginTop: 12 }}>
-              <p className="small">La suppression efface définitivement votre compte, votre carnet et l&apos;historique de vos accès.</p>
+              <p className="small">La suppression efface définitivement votre compte, votre carnet, l&apos;historique de vos accès et toutes vos contributions à la discussion.</p>
               <label>Tapez SUPPRIMER<input type="text" name="confirmation" id="confirmation" autoComplete="off" required /></label>
               <label>Mot de passe<input type="password" name="motdepasse" id="motdepasse-suppr" autoComplete="current-password" required /></label>
               <button className="btn danger" type="submit">Supprimer définitivement</button>
