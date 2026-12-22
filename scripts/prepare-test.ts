@@ -10,6 +10,7 @@ import { applyDrafts, type DraftBundle } from "../src/lib/draft-transfer";
 import { fillGenders } from "../src/lib/automation";
 import { importCatalogue } from "../src/lib/catalogue";
 import { applyOpenings } from "../src/lib/openings";
+import { loadPhiloTexts } from "../src/lib/philo-texts";
 import { directUrl } from "./direct-url";
 
 // Version de test en ligne, lancé à chaque déploiement après les migrations :
@@ -57,6 +58,7 @@ async function main() {
     console.log(`Brouillons IA : ${r.sheets} fiches complétées, ${r.speakers} intervenants ajoutés, ${r.videos} vidéos reliées, ${r.articles} fiches avec leurs deux articles.`);
   }
   console.log(`Question ouverte et texte d'ouverture : ${await applyOpenings(db)} fiche(s) complétée(s).`);
+  console.log(`Base de textes de philosophie : ${await loadPhiloTexts(db)} textes.`);
   // Catalogue complet des Éditions M-Éditer, pour le choix du livre de chaque fiche. Une boutique injoignable ne bloque pas le déploiement.
   try {
     const c = await importCatalogue(db);

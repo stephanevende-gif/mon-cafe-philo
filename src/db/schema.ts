@@ -273,7 +273,24 @@ export const syncRuns = pgTable("sync_runs", {
   error: text("error"),
 });
 
+// Textes de philosophie des sujets du bac (1996-2012) dont l'œuvre est connue avec certitude, un par texte distinct.
+// « recherche » est le texte sans accents, en minuscules, auteur et œuvre compris : la recherche plein texte en français
+// porte sur cette colonne (index GIN dans la migration 0013).
+export interface TextExam { annee: string; session: string; code: string }
+export const philoTexts = pgTable("philo_texts", {
+  id: integer("id").primaryKey(),
+  author: text("author").notNull(),
+  work: text("work").notNull(),
+  part: text("part"),
+  referenceGiven: boolean("reference_given").notNull().default(false),
+  notions: jsonb("notions").$type<string[]>().notNull(),
+  exams: jsonb("exams").$type<TextExam[]>().notNull(),
+  body: text("body").notNull(),
+  search: text("search").notNull(),
+});
+
 export type User = typeof users.$inferSelect;
+export type PhiloText = typeof philoTexts.$inferSelect;
 export type Sheet = typeof sheets.$inferSelect;
 export type Speaker = typeof speakers.$inferSelect;
 export type Video = typeof videos.$inferSelect;

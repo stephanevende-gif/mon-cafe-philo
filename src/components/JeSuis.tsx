@@ -12,7 +12,7 @@ import { AccessLine } from "./AccessLine";
 import { AccessEnded } from "./AccessEnded";
 import { Notice } from "./Notice";
 import { SiteFoot } from "./SiteFoot";
-import { Dictionnaire } from "./Dictionnaire";
+import { Outils } from "./Outils";
 
 const STAGE_LABEL = { je_pense: "Je pense", donc: "Donc ?", je_suis: "Je suis" } as const;
 
@@ -154,7 +154,6 @@ export async function JeSuis({ ctx, message, showProblem = false }: { ctx: Journ
             </label>
             <div className="row"><button className="btn primary" type="submit">Enregistrer une nouvelle version</button></div>
           </form>
-          <Dictionnaire />
           {entries.length > 2 && (
             <details>
               <summary className="small" style={{ cursor: "pointer", fontWeight: 600 }}>Toutes mes versions ({entries.length})</summary>
@@ -193,6 +192,7 @@ export async function JeSuis({ ctx, message, showProblem = false }: { ctx: Journ
           )}
         </div>
         <aside className="side">
+          <Outils retour={here} />
           <div className="stack" style={{ gap: 10 }}>
             <span className="step-label" style={{ color: "var(--nuit)" }}>La discussion du jour</span>
             <p className="charte">« Toutes les idées peuvent être discutées. Toutes les personnes doivent être respectées. »</p>

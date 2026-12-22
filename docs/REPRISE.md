@@ -30,3 +30,10 @@ C'est pourquoi la page « Je suis » pose, avant la version 3, le problème à s
 - Maquettes validées : `docs/maquettes/` (phase 1 et étape 3).
 - Bilans : `docs/bilans/`.
 - Démarrage local : voir `README.md`.
+
+## Base de textes et outils de la colonne de droite (22 décembre 2026)
+
+- **Base de textes** : `data/textes-philosophie.json.gz`, 650 textes distincts tirés des 861 sujets du bac 1996-2012 (travail « Textes et notions », bilan 61). Seuls les textes dont l'œuvre est connue avec certitude sont repris (les 106 « à part » sont exclus) ; les sujets au texte identique sont fusionnés. Table `philo_texts` (migration 0013), chargée et mise à jour à chaque déploiement par `scripts/prepare-test.ts` (`loadPhiloTexts`).
+- **Recherche** : `/textes` (mot, auteur, notion) et `/textes/[id]` (texte entier, mots surlignés, sujets du bac). Comparaison sans accents ; chaque mot cherché est un début de mot (« désirs » trouve désir, désirer). Réservé aux lecteurs dont l'accès est actif, comme les archives.
+- **Colonne de droite** : « Un mot à éclaircir ? » et « Rechercher un texte » sur « Je pense » (les deux temps) et « Je suis ». Sur « Donc ? », les deux outils sont à côté de la vidéo, sous les notes d'écoute.
+- **Droits** : décision de Stéphane, tous les textes sont affichés en entier au titre du droit de citation, y compris ceux d'auteurs morts il y a moins de 70 ans.

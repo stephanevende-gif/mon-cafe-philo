@@ -92,6 +92,13 @@
       "when": 1793280000000,
       "tag": "0012_question_ouverte",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1793366400000,
+      "tag": "0013_textes_philosophie",
+      "breakpoints": true
     }
   ]
 }
