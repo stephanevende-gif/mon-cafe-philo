@@ -2,7 +2,7 @@
 
 Registre tenu par les Éditions M-Éditer (RGPD, article 30). Mis à jour le 22 décembre 2026. Les passages entre crochets sont à compléter par les Éditions.
 
-Responsable du traitement : Éditions M-Éditer, [forme juridique, adresse, SIREN]. Contact données : contact_editions_m-editer@orange.fr. Pas de délégué à la protection des données obligatoire (pas de suivi à grande échelle ni de données sensibles).
+Responsable du traitement : Éditions M-Éditer, SARL au capital de 2 500 €, Les Creusettes, 44330 Vallet, RCS Nantes 451 383 517, représentée par son gérant Stéphane Vendé. Contact données : contact_editions_m-editer@orange.fr. Pas de délégué à la protection des données obligatoire (pas de suivi à grande échelle ni de données sensibles).
 
 ## 1. Les traitements
 
@@ -21,8 +21,8 @@ Aucune donnée sensible (article 9) n'est demandée. Aucun profilage, aucune pub
 
 | Prestataire | Rôle | Lieu des données | Garanties à vérifier |
 |---|---|---|---|
-| [Vercel Inc.] | Hébergement de l'application | Francfort (région fra1) ; société américaine | Accepter le DPA de Vercel (clauses contractuelles types / Data Privacy Framework) |
-| [Neon Inc.] | Base PostgreSQL | Francfort ; société américaine | Accepter le DPA de Neon |
+| Vercel Inc. | Hébergement de l'application | Francfort (région fra1) ; société américaine | Accepter le DPA de Vercel (clauses contractuelles types / Data Privacy Framework) |
+| Neon | Base PostgreSQL | Francfort ; société américaine | Accepter le DPA de Neon |
 | Anthropic | Relecture automatique des messages de la discussion | États-Unis | DPA d'Anthropic (inclus dans ses conditions commerciales), clauses contractuelles types ; données d'API non utilisées pour l'entraînement |
 | [Prestataire SMTP, quand il sera choisi] | Envoi des e-mails de confirmation et de mot de passe | [UE de préférence] | DPA |
 | [Stripe, quand le paiement sera ouvert] | Paiement | UE / États-Unis | DPA de Stripe |
@@ -43,7 +43,9 @@ YouTube (lecteur vidéo chargé seulement au clic, youtube-nocookie.com) agit en
 
 ## 4. Ce qui reste aux Éditions M-Éditer
 
-1. Compléter les crochets restants : identité de l'éditeur (mentions légales), noms des hébergeurs. (Adresse du responsable et durée de 1 an fournies par Stéphane le 22 décembre 2026.)
+Identité de l'éditeur (K-bis du 21 septembre 2026), directeur de la publication et hébergeurs complétés le 22 décembre 2026.
+
+1. Désigner un médiateur de la consommation (obligatoire avant d'ouvrir le paiement) et l'indiquer dans les conditions d'utilisation.
 2. Accepter les DPA de Vercel, Neon et Anthropic depuis leurs consoles, et les garder avec ce registre.
 3. Tenir ce registre à jour à chaque nouveau traitement (paiement Stripe, envoi d'e-mails).
 4. Procédure de violation de données : noter l'incident, évaluer le risque, notifier la CNIL sous 72 heures (notifications.cnil.fr) si risque, informer les lecteurs si risque élevé.

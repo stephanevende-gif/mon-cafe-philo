@@ -14,7 +14,41 @@ export default function Page() {
       <section className="stack">
         <h2>Accès et prix</h2>
         <p>Chaque nouveau compte bénéficie de {TRIAL_DAYS} jours d&apos;accès gratuit, sans moyen de paiement. L&apos;accès peut ensuite être prolongé de {PAID_DAYS} jours pour {PRICE_CENTS / 100} € TTC, par un paiement unique. Il n&apos;y a aucun renouvellement automatique.</p>
-        <p>[Droit de rétractation, modalités de remboursement et service client à compléter.]</p>
+        </section>
+      <section className="stack" id="retractation">
+        <h2>Droit de rétractation et remboursement</h2>
+        <p>
+          Les {TRIAL_DAYS} jours d&apos;essai sont gratuits et sans engagement : aucun moyen de paiement n&apos;est demandé, et il suffit de
+          ne pas prolonger l&apos;accès.
+        </p>
+        <p>
+          Après un paiement, vous disposez de 14 jours pour changer d&apos;avis, sans avoir à vous justifier (article L221-18 du code de
+          la consommation). Comme l&apos;accès commence dès le paiement, à votre demande expresse, le remboursement porte sur les jours
+          que vous n&apos;avez pas encore utilisés, calculés au prorata du prix payé (article L221-25). Si vous avez payé pendant
+          votre essai, les jours d&apos;essai restants ne sont pas comptés : vous êtes alors remboursé intégralement.
+        </p>
+        <p>
+          Pour vous rétracter, écrivez à <a href="mailto:contact_editions_m-editer@orange.fr">contact_editions_m-editer@orange.fr</a>{" "}
+          depuis l&apos;adresse de votre compte, en indiquant que vous renoncez à votre achat (une phrase suffit). Nous accusons
+          réception de votre demande, votre accès payé prend fin, et vous êtes remboursé dans les 14 jours, par le moyen de
+          paiement utilisé lors de l&apos;achat.
+        </p>
+        <p>
+          Au-delà de 14 jours, l&apos;accès acheté n&apos;est pas remboursable, sauf si le service a été indisponible de notre fait :
+          les jours perdus sont alors ajoutés gratuitement à votre accès.
+        </p>
+      </section>
+      <section className="stack">
+        <h2>Service client et réclamations</h2>
+        <p>
+          Pour toute question ou réclamation : <a href="mailto:contact_editions_m-editer@orange.fr">contact_editions_m-editer@orange.fr</a>.
+          Nous répondons sous 7 jours ouvrés.
+        </p>
+        <p>
+          En cas de litige non résolu après une réclamation écrite, vous pouvez recourir gratuitement à un médiateur de la
+          consommation : [nom et adresse du médiateur].
+          Le présent contrat est soumis au droit français.
+        </p>
       </section>
       <section className="stack" id="charte">
         <h2>Discussion entre lecteurs : la charte</h2>

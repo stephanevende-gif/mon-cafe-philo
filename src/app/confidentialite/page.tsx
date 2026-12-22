@@ -17,7 +17,7 @@ export default function Page() {
       <section className="stack">
         <h2>Responsable du traitement</h2>
         <p>
-          Les Éditions M-Éditer, [forme juridique et adresse du siège], sont responsables du traitement de vos données.
+          Les Éditions M-Éditer, SARL dont le siège est aux Creusettes, 44330 Vallet (RCS Nantes 451 383 517), représentées par leur gérant, Stéphane Vendé, sont responsables du traitement de vos données.
           Contact pour toute question sur vos données : <a href="mailto:contact_editions_m-editer@orange.fr">contact_editions_m-editer@orange.fr</a>.
         </p>
       </section>
@@ -63,8 +63,8 @@ export default function Page() {
       <section className="stack">
         <h2>Prestataires (sous-traitants)</h2>
         <ul>
-          <li><b>Hébergement de l&apos;application</b> : [nom de l&apos;hébergeur, par exemple Vercel Inc.], serveurs à Francfort (Union européenne).</li>
-          <li><b>Base de données</b> : [nom du prestataire, par exemple Neon Inc.], serveurs à Francfort (Union européenne).</li>
+          <li><b>Hébergement de l&apos;application</b> : Vercel Inc., serveurs à Francfort (Union européenne).</li>
+          <li><b>Base de données</b> : Neon, serveurs à Francfort (Union européenne).</li>
           <li>
             <b>Relecture automatique de la discussion</b> : Claude, service d&apos;intelligence artificielle de la société Anthropic
             (États-Unis). Lui sont transmis seulement le texte du message relu (et, pour une réponse, le message auquel elle répond),
