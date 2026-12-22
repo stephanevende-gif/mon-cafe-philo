@@ -2,13 +2,13 @@
 
 Registre tenu par les Éditions M-Éditer (RGPD, article 30). Mis à jour le 22 décembre 2026. Les passages entre crochets sont à compléter par les Éditions.
 
-Responsable du traitement : Éditions M-Éditer, [forme juridique, adresse, SIREN]. Contact données : [adresse e-mail du responsable]. Pas de délégué à la protection des données obligatoire (pas de suivi à grande échelle ni de données sensibles).
+Responsable du traitement : Éditions M-Éditer, [forme juridique, adresse, SIREN]. Contact données : contact_editions_m-editer@orange.fr. Pas de délégué à la protection des données obligatoire (pas de suivi à grande échelle ni de données sensibles).
 
 ## 1. Les traitements
 
 | Traitement | Finalité | Base légale | Personnes | Données | Destinataires | Durée |
 |---|---|---|---|---|---|---|
-| Comptes et accès | Donner accès à l'application, gérer l'essai et l'accès payé | Contrat | Lecteurs | E-mail, prénom ou pseudonyme, empreinte du mot de passe, dates d'accès | Équipe M-Éditer (gestion des accès) | 3 ans après la fin du dernier accès, puis effacement automatique |
+| Comptes et accès | Donner accès à l'application, gérer l'essai et l'accès payé | Contrat | Lecteurs | E-mail, prénom ou pseudonyme, empreinte du mot de passe, dates d'accès | Équipe M-Éditer (gestion des accès) | 1 an après la fin du dernier accès, puis effacement automatique |
 | Carnet et notes de travail | Garder le travail du lecteur (versions, notes, textes gardés) | Contrat | Lecteurs | Textes écrits par le lecteur | Personne (privé) | Comme le compte |
 | Discussion entre lecteurs | Permettre aux lecteurs de partager et discuter leurs réflexions | Consentement (entrée volontaire, retrait à tout moment) | Lecteurs inscrits à la discussion, 15 ans ou accord parental | Pseudonyme, date d'acceptation de la charte, messages, signalements | Autres lecteurs (pseudonyme et messages publiés), équipe (messages douteux ou signalés) | Tant que l'auteur ne retire pas ; messages refusés : 30 jours |
 | Modération | Faire respecter la charte | Intérêt légitime, obligations d'hébergeur (LCEN, DSA) | Auteurs de messages | Message, pseudonyme, question | Anthropic (relecture automatique), équipe | Comme les messages |
@@ -37,15 +37,14 @@ YouTube (lecteur vidéo chargé seulement au clic, youtube-nocookie.com) agit en
 - Minimisation : un prénom ou pseudonyme suffit ; pseudonyme distinct dans la discussion ; adresses IP et e-mails des compteurs de tentatives enregistrés seulement sous forme d'empreinte ; en production, les e-mails non envoyés ne sont pas recopiés dans les journaux.
 - Droits exercés directement depuis « Mon compte » : export complet en JSON (compte, accès, carnet, notes, textes gardés, discussion), rectification du nom et du pseudonyme, retrait d'un message, retrait du consentement (quitter la discussion), suppression du compte et de toutes les données.
 - Décision automatisée : la relecture par l'IA ne sanctionne jamais seule ; réexamen humain sur demande (article 22).
-- Durées : effacement automatique chaque nuit (`purgePersonalData`, `src/lib/privacy.ts`, appelé par `/api/taches`) des comptes inactifs depuis 3 ans, des sessions expirées, des liens e-mail périmés, des traces de tentatives (24 h) et des messages refusés (30 jours).
+- Durées : effacement automatique chaque nuit (`purgePersonalData`, `src/lib/privacy.ts`, appelé par `/api/taches`) des comptes inactifs depuis 1 an, des sessions expirées, des liens e-mail périmés, des traces de tentatives (24 h) et des messages refusés (30 jours).
 - Sécurité (article 32) : HTTPS et HSTS, argon2id pour les mots de passe, jetons conservés en empreinte, cookie `httpOnly`, limitation des tentatives, en-têtes de sécurité (CSP), polices servies localement, vidéo chargée au clic.
 - Cookies : un seul cookie, indispensable (session) ; choix du thème en stockage local ; donc pas de bandeau de consentement nécessaire (lignes directrices de la CNIL).
 
 ## 4. Ce qui reste aux Éditions M-Éditer
 
-1. Compléter les crochets : adresse e-mail du responsable des données, identité de l'éditeur (mentions légales), noms des hébergeurs.
-2. Confirmer la durée de conservation des comptes (3 ans appliqués par défaut ; un seul chiffre à changer dans `src/lib/privacy.ts`).
-3. Accepter les DPA de Vercel, Neon et Anthropic depuis leurs consoles, et les garder avec ce registre.
-4. Tenir ce registre à jour à chaque nouveau traitement (paiement Stripe, envoi d'e-mails).
-5. Procédure de violation de données : noter l'incident, évaluer le risque, notifier la CNIL sous 72 heures (notifications.cnil.fr) si risque, informer les lecteurs si risque élevé.
-6. Répondre aux demandes de droits sous un mois.
+1. Compléter les crochets restants : identité de l'éditeur (mentions légales), noms des hébergeurs. (Adresse du responsable et durée de 1 an fournies par Stéphane le 22 décembre 2026.)
+2. Accepter les DPA de Vercel, Neon et Anthropic depuis leurs consoles, et les garder avec ce registre.
+3. Tenir ce registre à jour à chaque nouveau traitement (paiement Stripe, envoi d'e-mails).
+4. Procédure de violation de données : noter l'incident, évaluer le risque, notifier la CNIL sous 72 heures (notifications.cnil.fr) si risque, informer les lecteurs si risque élevé.
+5. Répondre aux demandes de droits sous un mois.

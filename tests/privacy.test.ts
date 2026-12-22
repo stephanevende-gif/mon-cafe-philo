@@ -24,7 +24,7 @@ describe("conservation des données (RGPD)", () => {
     expect(JSON.stringify(rows)).not.toMatch(/example\.org|203\.0\.113/);
   });
 
-  it("efface les comptes lecteurs trois ans après la fin du dernier accès, jamais ceux de l'équipe", async () => {
+  it("efface les comptes lecteurs un an après la fin du dernier accès, jamais ceux de l'équipe", async () => {
     const { db } = ctx;
     const now = new Date();
     const old = new Date(now.getTime() - 4 * YEAR);
@@ -38,8 +38,8 @@ describe("conservation des données (RGPD)", () => {
       .returning();
     await db.insert(accessPeriods).values([
       { userId: ancien.id, kind: "essai", startsAt: old, endsAt: new Date(old.getTime() + 10 * 86400000) },
-      // Accès payé terminé il y a deux ans : encore conservé.
-      { userId: recent.id, kind: "paiement", startsAt: new Date(now.getTime() - 3 * YEAR), endsAt: new Date(now.getTime() - 2 * YEAR) },
+      // Accès payé terminé il y a six mois : encore conservé.
+      { userId: recent.id, kind: "paiement", startsAt: new Date(now.getTime() - 2 * YEAR), endsAt: new Date(now.getTime() - 0.5 * YEAR) },
     ]);
     const [sheet] = await db.insert(sheets).values({ theme: "t", question: "Q ?", status: "validee" }).returning();
     await addEntry(db, ancien.id, sheet.id, "je_pense", "Ma réflexion");

@@ -7,7 +7,7 @@ import { leaveDiscussion, purgeRefusedPosts } from "./discussion";
 // Toute modification ici doit être reportée dans src/app/confidentialite/page.tsx et dans docs/RGPD-registre.md.
 export const RETENTION = {
   // Compte, carnet, notes, textes gardés : après la fin du dernier accès (ou l'inscription, sans accès).
-  accountYears: 3,
+  accountYears: 1,
   // Traces techniques de limitation des tentatives (empreintes, jamais l'adresse IP ni l'e-mail en clair).
   rateEventsHours: 24,
   // Liens de confirmation et de réinitialisation, une fois expirés ou utilisés.

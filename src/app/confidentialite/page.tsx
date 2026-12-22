@@ -18,7 +18,7 @@ export default function Page() {
         <h2>Responsable du traitement</h2>
         <p>
           Les Éditions M-Éditer, [forme juridique et adresse du siège], sont responsables du traitement de vos données.
-          Contact pour toute question sur vos données : [adresse e-mail du responsable].
+          Contact pour toute question sur vos données : <a href="mailto:contact_editions_m-editer@orange.fr">contact_editions_m-editer@orange.fr</a>.
         </p>
       </section>
 
@@ -92,7 +92,7 @@ export default function Page() {
       <section className="stack">
         <h2>Combien de temps</h2>
         <ul>
-          <li><b>Compte, carnet, notes et textes gardés</b> : jusqu&apos;à la suppression de votre compte, et au plus {RETENTION.accountYears} ans après la fin de votre dernier accès ; ils sont alors effacés automatiquement.</li>
+          <li><b>Compte, carnet, notes et textes gardés</b> : jusqu&apos;à la suppression de votre compte, et au plus {RETENTION.accountYears === 1 ? "un an" : `${RETENTION.accountYears} ans`} après la fin de votre dernier accès ; ils sont alors effacés automatiquement.</li>
           <li><b>Messages de la discussion</b> : tant que vous ne les retirez pas, que vous ne quittez pas la discussion et que votre compte existe. Un message refusé reste visible de vous seul {REFUSED_KEPT_DAYS} jours, pour que vous puissiez le reformuler, puis il est effacé. Les signalements sont effacés avec le message qu&apos;ils concernent.</li>
           <li><b>Sessions de connexion</b> : {SESSION_DAYS} jours au plus. <b>Liens de confirmation et de réinitialisation</b> : effacés {RETENTION.tokenDays} jours après leur expiration ou leur usage. <b>Traces de limitation des tentatives</b> : {RETENTION.rateEventsHours} heures.</li>
           <li><b>Pièces de facturation</b>, quand le paiement sera ouvert : 10 ans, comme l&apos;exige la loi.</li>
@@ -109,7 +109,7 @@ export default function Page() {
         </ul>
         <p>
           Pour toute autre demande (changement d&apos;adresse e-mail, limitation, opposition, réexamen d&apos;une décision de modération,
-          question sur vos données) : [adresse e-mail du responsable]. Une réponse vous est apportée dans un délai d&apos;un mois. Si
+          question sur vos données) : <a href="mailto:contact_editions_m-editer@orange.fr">contact_editions_m-editer@orange.fr</a>. Une réponse vous est apportée dans un délai d&apos;un mois. Si
           vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL (www.cnil.fr).
         </p>
       </section>

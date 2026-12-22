@@ -52,7 +52,7 @@ export const CHARTE_MODERATION = [
 ];
 
 export const CHARTE_CONTESTATION =
-  "Un lecteur dont le message a été refusé ou retiré, ou qui a été exclu de la discussion, peut demander que la décision soit réexaminée par une personne de l'équipe, en écrivant aux Éditions M-Éditer depuis l'adresse de son compte. La réponse est donnée sous quinze jours. La relecture automatique n'est jamais la seule décision : toute décision contestée est revue par un humain.";
+  "Un lecteur dont le message a été refusé ou retiré, ou qui a été exclu de la discussion, peut demander que la décision soit réexaminée par une personne de l'équipe, en écrivant aux Éditions M-Éditer (contact_editions_m-editer@orange.fr) depuis l'adresse de son compte. La réponse est donnée sous quinze jours. La relecture automatique n'est jamais la seule décision : toute décision contestée est revue par un humain.";
 
 // La charte en texte brut, pour la relecture automatique.
 export function charteForModeration(): string {

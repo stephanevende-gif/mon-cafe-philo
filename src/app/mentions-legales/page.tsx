@@ -9,7 +9,7 @@ export default function Page() {
         <h2>Éditeur</h2>
         <p>Mon café philo est édité par les Éditions M-Éditer, [forme juridique], [capital], [adresse du siège], [RCS / SIREN], [numéro de TVA intracommunautaire].</p>
         <p>Directeur de la publication : [nom].</p>
-        <p>Contact : [adresse e-mail de contact].</p>
+        <p>Contact : <a href="mailto:contact_editions_m-editer@orange.fr">contact_editions_m-editer@orange.fr</a>.</p>
       </section>
       <section className="stack">
         <h2>Hébergement</h2>
